@@ -41,15 +41,12 @@ function liveBlock(date) {
   const head = `<div class="lh"><b>${fmtDate(date)} ${d ? d.wd : ""}</b><span>${L ? "更新 " + fmtTime(L.updated) : "暂无数据"}</span></div>`;
   if (!x) return `<div class="live">${head}</div>`;
   const rows = [];
-  const r = x.road;
-  const future = date > new Date().toISOString().slice(0, 10); // 冰岛时间即 UTC
-  const rl = future ? "当前路况" : "实时路况";
-  const rn = future ? `<span class="sub">这些路段此刻的状况，不是当天预报；仅供参考</span>` : "";
+  const r = date === new Date().toISOString().slice(0, 10) ? x.road : null; // 路况只在当天显示（冰岛时间即 UTC）
   if (r && r.total) {
     const cls = r.worstSev >= 4 ? "hi" : r.worstSev >= 2 ? "mid" : "ok";
     const bad = r.bad.map(b => `${esc(b.n.replace(/^Hringvegur:\s*/, "1号公路 "))}：${esc(b.zh)}`).join("<br>");
-    rows.push([rl, `<b class="${cls}">${r.worstSev >= 2 ? "最差 " + esc(r.worst) : "全线畅通"}</b>${rn}<span class="sub">${r.total} 个路段${bad ? "<br>" + bad : ""}</span>`]);
-  } else if (r) rows.push([rl, `<span class="sub">无匹配路段</span>`]);
+    rows.push(["实时路况", `<b class="${cls}">${r.worstSev >= 2 ? "最差 " + esc(r.worst) : "全线畅通"}</b><span class="sub">${r.total} 个路段${bad ? "<br>" + bad : ""}</span>`]);
+  } else if (r) rows.push(["实时路况", `<span class="sub">无匹配路段</span>`]);
   const w = x.weather;
   if (w) {
     const g = w.gust >= 20 ? "hi" : w.gust >= 15 ? "mid" : "ok";
