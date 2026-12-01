@@ -50,7 +50,8 @@ const I = {
   fog: `<path d="M7.5 13h9.5a4 4 0 0 0 .5-7.97A5.5 5.5 0 0 0 7 4.2 4.4 4.4 0 0 0 7.5 13zM5 16.5h14M7 20h10"/>`,
   wind: `<path d="M3 9h10.5A2.5 2.5 0 1 0 11 6.5M3 13h15.5a2.5 2.5 0 1 1-2.5 2.5M3 17h7"/>`,
   road: `<path d="M8 3 5 21M16 3l3 18M12 4v3M12 10.5v3M12 17v3"/>`,
-  nav: `<path d="M20.5 3.5 3.5 10.6l7 2.9 2.9 7z"/>`
+  nav: `<path d="M20.5 3.5 3.5 10.6l7 2.9 2.9 7z"/>`,
+  map: `<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>`
 };
 function skyIcon(sky) {
   const s = sky || "";
@@ -66,7 +67,7 @@ const temp = w => `${Math.round(w.tmin)}~${Math.round(w.tmax)}°`;
 // 首页用：一排小图。路况只在当天显示，是那一刻的实况。
 function condRow(date) {
   const x = liveDay(date), L = liveData();
-  if (!x) return `<p class="muted">联网后显示天气和极光。</p>`;
+  if (!x) return `<p class="muted">暂无天气</p>`;
   const c = [], w = x.weather, a = x.aurora;
   if (w) {
     c.push(`<div class="cond">${svgI(I[skyIcon(w.sky)], "big")}<b>${temp(w)}</b><span>${esc(w.sky)}</span></div>`);
@@ -81,7 +82,7 @@ function condRow(date) {
   let roadMore = "";
   if (r && r.total) {
     const cl = r.worstSev >= 4 ? "bad" : r.worstSev >= 2 ? "warn" : "ok";
-    c.push(`<div class="cond"${r.bad.length ? ` data-road role="button" tabindex="0"` : ""}>${svgI(I.road, "big " + cl)}<b class="${cl}">${r.worstSev >= 2 ? esc(r.worst) : "畅通"}</b><span>${r.bad.length ? r.bad.length + " 段，点开看" : "路况"}</span></div>`);
+    c.push(`<div class="cond"${r.bad.length ? ` data-road role="button" tabindex="0"` : ""}>${svgI(I.road, "big " + cl)}<b class="${cl}">${r.worstSev >= 2 ? esc(r.worst) : "畅通"}</b><span>${r.bad.length ? r.bad.length + " 段" : "路况"}</span></div>`);
     if (r.bad.length) roadMore = `<ul class="roadlist" hidden>${r.bad.map(b => `<li>${esc(b.n.replace(/^Hringvegur[.:]*\s*/, "1 号公路 "))}：${esc(b.zh)}</li>`).join("")}</ul>`;
   }
   return `<div class="conds">${c.join("")}</div>${roadMore}${L ? `<p class="stamp">${fmtTime(L.updated)} 更新</p>` : ""}`;
@@ -127,12 +128,13 @@ function kindOf(it) {
   if (/^(入住|起床|回酒店)|退房/.test(w)) return "hotel";
   return it.p && P[it.p] && I[P[it.p].k] ? P[it.p].k : "";
 }
-// 标题只留最前面一段；「（到 11:15）」变成结束时间；其余的点开再看
+// 标题只留最前面一段；「（到 11:15）」变成结束时间；餐厅前面的「晚餐：」由图标代替；其余收起
 function splitItem(it) {
   let w = it.w || "", end = "";
   const e = /（到 (\d{1,2}:\d{2})）/.exec(w); if (e) { end = e[1]; w = w.replace(e[0], ""); }
   let short = w, more = "";
-  if ([...w].length > 14 && !/^(早餐|午餐|晚餐)/.test(w)) { const k = w.search(/[：，；]/); if (k >= 2) { short = w.slice(0, k); more = w.slice(k + 1).trim(); } }
+  const meal = /^(早餐|午餐|晚餐)[：:]\s*(.+)$/.exec(w); if (meal) w = short = meal[2];
+  if ([...w].length > 14) { const k = w.search(/[：，；]/); if (k >= 2) { short = w.slice(0, k); more = w.slice(k + 1).trim(); } }
   return { short, end, detail: [more, it.n].filter(Boolean) };
 }
 function timeline(day, live) {
@@ -140,13 +142,13 @@ function timeline(day, live) {
   let nowIdx = -1;
   if (live) day.items.forEach((it, k) => { const m = itemMin(it); if (m != null && m <= min) nowIdx = k; });
   const fold = live && nowIdx > 1;
-  return `<ol class="tl${fold ? " fold" : ""}">${fold ? `<li class="pastbtn"><button data-unfold>前面 ${nowIdx} 项已过去，点开看</button></li>` : ""}${day.items.map((it, k) => {
+  return `<ol class="tl${fold ? " fold" : ""}">${fold ? `<li class="pastbtn"><button data-unfold>已过去 ${nowIdx} 项</button></li>` : ""}${day.items.map((it, k) => {
     const cls = live ? (k < nowIdx ? "done" : k === nowIdx ? "now" : "") : "";
-    const kd = kindOf(it), s = splitItem(it), has = s.detail.length > 0, open = live && has && k === nowIdx + 1;
+    const kd = kindOf(it), s = splitItem(it), has = s.detail.length > 0, open = false;
     return `<li class="${cls}${has ? " has" : ""}${open ? " open" : ""}"><span class="t">${esc(it.t)}${s.end ? `<small>${s.end}</small>` : ""}</span><span class="dot k-${kd || "x"}">${kd ? svgI(I[kd]) : ""}</span><span class="w"${has ? ` role="button" tabindex="0" aria-expanded="${open}"` : ""}>${esc(s.short)}${has ? `<span class="n">${s.detail.map(esc).join("<br>")}</span>` : ""}</span>${navBtn(it.p)}</li>`;
   }).join("")}</ol>`;
 }
-const tipsHtml = d => d.tips && d.tips.length ? `<details class="tips"><summary>情况有变时怎么办</summary>${d.tips.map(t => `<p>${esc(t)}</p>`).join("")}</details>` : "";
+const tipsHtml = d => d.tips && d.tips.length ? `<details class="tips"><summary>预案</summary>${d.tips.map(t => `<p>${esc(t)}</p>`).join("")}</details>` : "";
 const driveChip = d => d.drive ? `<span class="chipx">${svgI(I.car)}${esc(d.drive.replace(/^约\s*/, ""))}</span>` : "";
 
 /* ---------- 三餐与住宿 ---------- */
@@ -160,7 +162,7 @@ function mealsBlock(d) {
 const dur = m => m >= 60 ? `${Math.floor(m / 60)} 小时${m % 60 ? " " + (m % 60) + " 分" : ""}` : `${m} 分钟`;
 function heroHtml(d, phase) {
   const body = it => { const s = splitItem(it), kd = kindOf(it); return `<div class="hero-t">${esc(it.t)}</div><div class="hero-w">${kd ? svgI(I[kd]) : ""}${esc(s.short)}</div>`; };
-  if (phase === "after") return `<section class="hero"><div class="hero-k">旅途结束</div><div class="hero-w">行程和地图都还在，随时可以回看。</div></section>`;
+  if (phase === "after") return `<section class="hero"><div class="hero-k">旅途结束</div></section>`;
   if (phase === "before") {
     const days = Math.ceil((Date.parse(T.start + "T00:00:00Z") - Date.now()) / 864e5);
     return `<section class="hero"><div class="hero-k">${days <= 1 ? "明天出发" : `还有 ${days} 天出发`}</div>${body(d.items[0])}</section>`;
@@ -168,7 +170,7 @@ function heroHtml(d, phase) {
   const { min } = isNow();
   let cur = null, next = null;
   d.items.forEach(it => { const m = itemMin(it); if (m == null) return; if (m <= min) cur = it; else if (!next) next = it; });
-  if (!next) return `<section class="hero"><div class="hero-k">今天的安排到这里</div>${d.sleep ? `<div class="hero-w">${svgI(I.hotel)}${esc(P[d.sleep].n)}</div><div class="btnrow"><a class="btn" href="${gmaps(P[d.sleep].q)}">${svgI(I.nav)}导航回住处</a></div>` : ""}</section>`;
+  if (!next) return `<section class="hero"><div class="hero-k">今天结束</div>${d.sleep ? `<div class="hero-w">${svgI(I.hotel)}${esc(P[d.sleep].n)}</div><div class="btnrow"><a class="btn" href="${gmaps(P[d.sleep].q)}">${svgI(I.nav)}回住处</a></div>` : ""}</section>`;
   return `<section class="hero">
     <div class="hero-k">${dur(itemMin(next) - min)}后</div>${body(next)}
     ${next.p ? `<div class="btnrow"><button class="btn" data-place="${next.p}">${svgI(I.nav)}导航</button></div>` : ""}</section>`;
@@ -183,10 +185,10 @@ function renderToday() {
       ${dayBar(d, phase === "during")}
       ${timeline(d, phase === "during")}
       ${stayRow(d)}
-      <div class="btnrow"><button class="btn alt" data-goto-map="${d.date}">看这天的地图</button></div>
+      <div class="btnrow"><button class="btn alt" data-goto-map="${d.date}">${svgI(I.map)}地图</button></div>
       ${tipsHtml(d)}</section>
     ${nx ? `<button class="nextday" data-goto-plan="${nx.date}"><span class="k">明天</span><b>${esc(nx.title)}</b>${condMini(nx.date)}</button>` : ""}`;
-  $("#topSub").textContent = phase === "during" ? `第 ${i + 1} 天　${fmtDate(d.date)} ${d.wd}　${new Date().toISOString().slice(11, 16)}` : `${fmtDate(d.date)} ${d.wd}`;
+  $("#topSub").textContent = phase === "during" ? `${fmtDate(d.date)} ${d.wd}　${new Date().toISOString().slice(11, 16)}` : `${fmtDate(d.date)} ${d.wd}`;
 }
 
 /* ---------- 行程 ---------- */
@@ -196,12 +198,12 @@ function renderPlan() {
     const st = phase === "during" ? (k < i ? "past" : k === i ? "today" : "") : phase === "after" ? "past" : "";
     return `<details class="day ${st}" data-day="${d.date}" ${st === "today" ? "open" : ""}>
       <summary><span class="d"><b>${fmtDate(d.date)}</b>${d.wd}</span><span class="ttl">${esc(d.title)}</span>${condMini(d.date)}</summary>
-      <div class="body"><p class="lead">${esc(d.lead)}</p>
+      <div class="body">
         <div class="sech">${driveChip(d)}</div>
         ${dayBar(d, false)}
         ${timeline(d, false)}
         ${mealsBlock(d)}${stayRow(d)}
-        <div class="btnrow"><button class="btn alt" data-goto-map="${d.date}">看这天的地图</button></div>
+        <div class="btnrow"><button class="btn alt" data-goto-map="${d.date}">${svgI(I.map)}地图</button></div>
         ${tipsHtml(d)}</div>
     </details>`; }).join("");
 }
@@ -213,48 +215,48 @@ function renderInfo() {
   const row = (ic, k, v, p) => `<li>${svgI(I[ic])}<span class="v"><span class="k">${k}</span>${v}</span>${p ? navBtn(p) : "<span></span>"}</li>`;
   $("#v-info").innerHTML = `
   <section class="sec">
-    <div class="btnrow"><a class="btn call" href="tel:112"><b>112</b>报警、急救</a><a class="btn call alt" href="tel:+3547737070"><b>道路救援</b>Blue Car +354 773 7070</a></div>
-    <div class="btnrow"><a class="btn alt" href="https://umferdin.is/en">${svgI(I.road)}路况</a><a class="btn alt" href="https://en.vedur.is/weather/forecasts/aurora/">${svgI(I.cloud)}极光和云量</a></div></section>
+    <div class="btnrow"><a class="btn call" href="tel:112"><b>112</b>急救</a><a class="btn call alt" href="tel:+3547737070"><b>道路救援</b>+354 773 7070</a></div>
+    <div class="btnrow"><a class="btn alt" href="https://umferdin.is/en">${svgI(I.road)}路况</a><a class="btn alt" href="https://en.vedur.is/weather/forecasts/aurora/">${svgI(I.cloud)}极光</a></div></section>
 
-  <section class="sec"><h2>航班、车、住宿</h2>
+  <section class="sec">
     <ul class="meals">
-      ${row("air", "12/2 去程 FI533", "慕尼黑 13:00，16:00 到 KEF")}
-      ${row("air", "12/9 回程 FI532", "KEF 07:20，12:05 到慕尼黑")}
-      ${row("car", "Blue Car 租车", "Blikavöllur 3，冬季 05:00–02:00", "bluecar")}
+      ${row("air", "12/2 FI533", "慕尼黑 13:00 → KEF 16:00")}
+      ${row("air", "12/9 FI532", "KEF 07:20 → 慕尼黑 12:05")}
+      ${row("car", "Blue Car", "Blikavöllur 3，05:00–02:00", "bluecar")}
       ${hotels.map(x => row("hotel", `${fmtDate(x.from)}${x.to !== x.from ? "–" + fmtDate(x.to) : ""}`, esc(x.h.n), Object.keys(P).find(k => P[k] === x.h))).join("")}
-      ${row("sight", "12/5 冰洞 09:30–15:30", "Glacier Adventure，2 位成人，Hali 营地集合")}
+      ${row("sight", "12/5 冰洞 09:30–15:30", "Glacier Adventure，Hali 营地")}
     </ul></section>
 
-  <section class="sec"><h2>开车和天气</h2>
+  <section class="sec">
   ${fold("每天出发前", `<ul class="plain">${T.daily.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`)}
-  ${fold("冰岛特有的开车规则", `<ul class="plain">
-    <li><b>双车道环岛内道优先</b>：第一个出口就出走外道，更远的走内道；进环岛后不能变道。外道车要让内道出环岛的车。</li>
-    <li><b>单车道桥</b>（标志 Einbreið brú）：先到先过，对面有车已上桥就在桥头等。</li>
-    <li>限速：铺装路 90，碎石路 80，镇内 50 或更低；测速摄像头多，罚单经租车公司扣款。</li>
-    <li>全天开近光灯；红灯不能右转；没有标志的路口让右边来车。</li>
-    <li>开车的人一滴酒都不喝；开车不能手持手机。</li>
-    <li>严禁开下公路；不要停在路边拍照或看极光，开进正规停车场或岔路再停。</li></ul>`)}
+  ${fold("开车规则", `<ul class="plain">
+    <li><b>环岛</b>：内道优先。第一个出口走外道，其余走内道，进去后不变道。</li>
+    <li><b>单车道桥</b> Einbreið brú：先到先过。</li>
+    <li><b>限速</b>：铺装路 90，碎石路 80，镇内 50。测速多。</li>
+    <li>全天开近光灯。红灯不能右转。无标志路口让右。</li>
+    <li>开车不喝酒，不拿手机。</li>
+    <li>不开下公路，不在路边停车拍照。</li></ul>`)}
   ${fold("冬天", `<ul class="plain">
-    <li><b>风比冰危险</b>：开车门时两只手抓牢，尽量车头朝着风停。车门被风吹坏，基本险大多不赔。</li>
-    <li>桥面和背阴处的冰看不出来：别急刹，跟车距离留大。</li>
-    <li>vedur.is 有黄色以上大风预警就重新考虑路线。</li></ul>`)}
+    <li><b>风</b>：开车门双手抓牢，车头迎风停。车门被吹坏，保险多不赔。</li>
+    <li><b>暗冰</b>：桥面和背阴处。不急刹，拉大车距。</li>
+    <li>黄色以上大风预警：改路线。</li></ul>`)}
   ${fold("加油", `<ul class="plain">
-    <li>插卡，输 PIN，选固定金额（别选加满，冻结金额会很高），选油泵号，加油。</li>
-    <li>汽油 Bensín，柴油 Dísel；以油枪上的字为准。</li>
-    <li>中国信用卡 6 位密码在 N1 不一定能用：用德国卡，或在有人值守的 N1 买预付加油卡（只能在 N1 用）。</li></ul>`)}
-  ${fold("路牌常见词", `<table class="kv">
+    <li>插卡，输 PIN，选固定金额（不选加满），选泵号。</li>
+    <li>汽油 Bensín，柴油 Dísel。</li>
+    <li>中国卡 6 位密码在 N1 可能用不了：用德国卡或 N1 预付卡。</li></ul>`)}
+  ${fold("路牌", `<table class="kv">
       <tr><td>Einbreið brú</td><td>单车道桥</td></tr>
-      <tr><td>Blindhæð</td><td>前方坡顶看不到对面来车，靠右减速</td></tr>
-      <tr><td>Malbik endar</td><td>铺装路结束，进入碎石路，减速</td></tr>
-      <tr><td>Hálka</td><td>路面结冰</td></tr>
+      <tr><td>Blindhæð</td><td>坡顶盲区，靠右减速</td></tr>
+      <tr><td>Malbik endar</td><td>铺装路结束</td></tr>
+      <tr><td>Hálka</td><td>结冰</td></tr>
       <tr><td>Lokað</td><td>封闭</td></tr>
       <tr><td>Gjaldskylda</td><td>收费停车</td></tr>
     </table>`)}
   ${fold("看极光", `<ul class="plain">
-    <li>每天下午看 vedur.is 极光页：云量比极光强度更关键，白色区域是晴天。</li>
-    <li>21:00–01:00 最有可能。离开镇上灯光 10–15 分钟，停进正规停车区，关车灯等 15 分钟。</li>
-    <li>手机用夜景模式放稳；肉眼常是淡灰白，相机里才是绿色。</li></ul>`)}
-  ${fold("黑沙滩 Reynisfjara", `<p>入口警示灯：黄灯不进黄色区域；红灯海滩关闭，只在观景台看。离海水至少 30 米，永远不要背对大海。</p>`)}
+    <li>云量比强度重要。</li>
+    <li>21:00–01:00。离开镇上灯光，停进停车区，关车灯等 15 分钟。</li>
+    <li>手机用夜景模式。肉眼常是灰白色。</li></ul>`)}
+  ${fold("黑沙滩", `<ul class="plain"><li>黄灯：不进黄色区域。</li><li>红灯：海滩关闭。</li><li>离海水 30 米，不背对大海。</li></ul>`)}
   </section>
 
   <section class="sec"><p class="muted" id="swState">检查中…</p>
@@ -268,9 +270,9 @@ function renderInfo() {
 }
 async function swStatus() {
   const el = $("#swState"); if (!el) return;
-  if (!("serviceWorker" in navigator)) { el.textContent = "这个浏览器不支持离线使用"; return; }
+  if (!("serviceWorker" in navigator)) { el.textContent = "不支持离线"; return; }
   const r = await navigator.serviceWorker.getRegistration();
-  el.textContent = r && r.active ? `没有网络也能打开。版本 ${window.APP_VERSION || ""}` : "离线内容下载中";
+  el.textContent = r && r.active ? `离线可用　${window.APP_VERSION || ""}` : "下载中";
 }
 
 /* ---------- 地图 ---------- */
@@ -420,13 +422,13 @@ $("#zFit").onclick = () => { fitTo(mapDay); drawMap(); };
 $("#gps").onclick = () => {
   const b = $("#gps");
   if (gpsWatch != null) { navigator.geolocation.clearWatch(gpsWatch); gpsWatch = null; gpsPos = null; b.classList.remove("on"); drawMap(); return; }
-  if (!navigator.geolocation) { alert("这个设备不支持定位"); return; }
+  if (!navigator.geolocation) { alert("不支持定位"); return; }
   b.classList.add("on");
   gpsWatch = navigator.geolocation.watchPosition(p => {
     const first = !gpsPos; gpsPos = { lat: p.coords.latitude, lon: p.coords.longitude };
     if (first) { const [x, y] = proj(gpsPos.lat, gpsPos.lon); vb = { x: x - vb.w / 2, y: y - vb.h / 2, w: vb.w, h: vb.h }; }
     drawMap();
-  }, err => { alert("定位失败：" + err.message + "\n（需要在设置里允许定位）"); b.classList.remove("on"); gpsWatch = null; }, { enableHighAccuracy: true, maximumAge: 10000 });
+  }, err => { alert("定位失败，请在设置里允许定位"); b.classList.remove("on"); gpsWatch = null; }, { enableHighAccuracy: true, maximumAge: 10000 });
 };
 window.addEventListener("resize", () => { if ($("#v-map").classList.contains("active")) drawMap(); });
 
@@ -436,7 +438,7 @@ function openPlace(k) {
   const uses = []; T.days.forEach(d => d.items.forEach(it => { if (it.p === k) uses.push(`${fmtDate(d.date)} ${it.t} ${it.w}`); }));
   $("#sheetCard").innerHTML = `<button class="x" id="sx">×</button><h3>${esc(p.n)}</h3>
     ${uses.length ? `<ul class="plain">${uses.map(u => `<li>${esc(u)}</li>`).join("")}</ul>` : ""}
-    <div class="btnrow"><a class="btn" href="${gmaps(p.q)}">Google 地图导航</a><a class="btn alt" href="${amaps(p.q)}">苹果地图</a></div>`;
+    <div class="btnrow"><a class="btn" href="${gmaps(p.q)}">Google 地图</a><a class="btn alt" href="${amaps(p.q)}">苹果地图</a></div>`;
   $("#sheet").classList.add("show"); $("#sx").onclick = closeSheet;
 }
 function closeSheet() { $("#sheet").classList.remove("show"); }
@@ -448,7 +450,7 @@ function switchView(v) {
   document.querySelectorAll("#tabs button").forEach(b => { const on = b.dataset.v === v; b.classList.toggle("on", on); if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
   const titles = { today: "冰岛", plan: "行程", map: "地图", info: "须知" };
   $("#topTitle").textContent = titles[v]; window.scrollTo(0, 0);
-  if (v === "today") renderToday(); else $("#topSub").textContent = `${fmtDate(T.start)} 到 ${fmtDate(T.end)}`;
+  if (v === "today") renderToday(); else $("#topSub").textContent = `${fmtDate(T.start)}–${fmtDate(T.end)}`;
   if (v === "map") requestAnimationFrame(() => { if (!svg.getAttribute("viewBox")) fitTo(mapDay); drawMap(); });
 }
 $("#tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.v === "map" && !svg.getAttribute("viewBox")) { const { i, phase } = dayIndexForToday(); mapDay = phase === "during" ? T.days[i].date : null; renderChips(); } switchView(b.dataset.v); });
