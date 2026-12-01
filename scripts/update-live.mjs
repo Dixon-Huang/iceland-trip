@@ -166,6 +166,7 @@ for (const d of T.days) {
 }
 // 路况调试：列出 1 号公路的路段名，方便核对筛选关键词
 if (feed) out.ringSections = [...new Set(feed.filter(r => /^Hringvegur/.test(r.FulltNafnButs || "")).map(r => r.FulltNafnButs))];
+if (feed) out.otherSections = [...new Set(feed.filter(r => !/^Hringvegur/.test(r.FulltNafnButs || "")).map(r => r.FulltNafnButs))];
 out.sources = { road: !!feed, kp: !!kp, imo: !!imo };
 
 fs.mkdirSync(new URL("../data/", import.meta.url), { recursive: true });
