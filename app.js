@@ -462,6 +462,13 @@ document.addEventListener("click", e => {
   const c = e.target.closest(".chip"); if (c) { mapDay = c.dataset.day || null; renderChips(); fitTo(mapDay); drawMap(); }
 });
 
+/* ---------- 禁止整页缩放（地图自己的双指缩放不受影响） ---------- */
+// iOS 会忽略 viewport 里的 user-scalable=no，要拦截它自己的手势事件
+["gesturestart", "gesturechange", "gestureend"].forEach(t => document.addEventListener(t, e => e.preventDefault(), { passive: false }));
+document.addEventListener("touchmove", e => { if (e.touches.length > 1 && !e.target.closest("#map")) e.preventDefault(); }, { passive: false });
+let lastTouchEnd = 0; // 双击放大
+document.addEventListener("touchend", e => { const now = Date.now(); if (now - lastTouchEnd < 300 && !e.target.closest("#map")) e.preventDefault(); lastTouchEnd = now; }, { passive: false });
+
 /* ---------- 启动 ---------- */
 renderToday(); renderPlan(); renderInfo(); renderChips();
 setInterval(() => { if ($("#v-today").classList.contains("active")) renderToday(); }, 60000);
