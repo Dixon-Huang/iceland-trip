@@ -1,20 +1,27 @@
-/* 配色取自冬天的冰河湖 Jökulsárlón：
-   底色是冰川融水的乳蓝，卡片是雪白，字是黑沙滩的玄武岩色；
-   冰川深处的青蓝给能点的东西和第一屏；极光绿只给"现在"和好消息；
-   十二月低太阳的杏橙给日照和提醒；小镇铁皮屋顶的红给危险。 */
+/* 极夜与极光：
+   底色是极夜的深蓝黑，页面顶上有一层很淡的极光辉光；第一屏那块是一条会缓慢流动的极光带。
+   极光绿只给"现在"和好消息；冰蓝给能点的东西；极光边缘的紫只做装饰；
+   琥珀色是日照和提醒；红是危险。 */
 :root{
-  --bg:#dcebee; --sf:#fbfdfd; --sf2:#e6f0f2; --line:#cddde1;
-  --tx:#17222b; --tx2:#566972;
-  --ice:#0b6e84; --ice2:#2aa3b0; --icebg:#dff0f3;
-  --aur:#12a074; --sul:#b8690a; --red:#cf3a2b; --sunlit:#f6b266;
+  --bg:#070e1a; --sf:#0f1a2b; --sf2:#172539; --line:#1e2d44;
+  --tx:#eaf2f8; --tx2:#8c9eb3;
+  --ice:#7ad9f5; --ice2:#4fb8d8; --icebg:rgba(122,217,245,.13);
+  --aur:#5ff0b0; --vio:#a98bff; --sul:#ffc266; --red:#ff7d6e; --sunlit:#ffc266;
   --safe-b:env(safe-area-inset-bottom,0px); --safe-t:env(safe-area-inset-top,0px);
-  color-scheme:light;
+  color-scheme:dark;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{touch-action:pan-x pan-y}
 button,a,summary,[role="button"]{touch-action:manipulation}
 html,body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",sans-serif;-webkit-text-size-adjust:100%}
 body{min-height:100vh;padding-bottom:calc(68px + var(--safe-b))}
+/* 页面顶上的极光辉光和几颗星 */
+body::before{content:"";position:fixed;left:0;right:0;top:0;height:340px;z-index:0;pointer-events:none;background:
+  radial-gradient(1.5px 1.5px at 12% 22%,rgba(255,255,255,.7),transparent 100%),radial-gradient(1px 1px at 31% 9%,rgba(255,255,255,.6),transparent 100%),
+  radial-gradient(1.5px 1.5px at 58% 16%,rgba(255,255,255,.55),transparent 100%),radial-gradient(1px 1px at 76% 30%,rgba(255,255,255,.6),transparent 100%),
+  radial-gradient(1px 1px at 91% 12%,rgba(255,255,255,.7),transparent 100%),radial-gradient(1px 1px at 44% 34%,rgba(255,255,255,.45),transparent 100%),
+  radial-gradient(70% 100% at 15% 0%,rgba(95,240,176,.20),transparent 70%),radial-gradient(60% 90% at 90% 0%,rgba(169,139,255,.17),transparent 70%)}
+main,header{position:relative}
 a{color:var(--ice)}
 button{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--ice);outline-offset:2px}
@@ -24,7 +31,7 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 svg.i.big{width:30px;height:30px;stroke-width:1.5}
 
 /* 顶栏 */
-header{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(8px + var(--safe-t)) 18px 8px;display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+header{position:sticky;top:0;z-index:5;background:rgba(7,14,26,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);padding:calc(8px + var(--safe-t)) 18px 8px;display:flex;align-items:baseline;justify-content:space-between;gap:12px}
 .top-title{font-weight:700;font-size:22px}
 .top-sub{color:var(--tx2);font-size:14px;font-variant-numeric:tabular-nums}
 main{padding:8px 16px 28px}
@@ -38,12 +45,19 @@ main{padding:8px 16px 28px}
 .lead{color:var(--tx2);font-size:15px;margin:0 0 10px}
 
 /* 首页第一屏：接下来做什么 */
-.hero{background:linear-gradient(150deg,#0a566c 0%,#0b6e84 45%,#2aa3b0 100%);color:#fff;border-radius:22px;padding:18px 20px 18px}
-.hero-k{color:#c9f3e4;font-size:15px;font-weight:600}
+.hero{position:relative;overflow:hidden;color:#fff;border-radius:22px;padding:18px 20px 18px;border:1px solid rgba(255,255,255,.09);background:
+  radial-gradient(120% 95% at 0% 0%,rgba(95,240,176,.50) 0%,transparent 55%),
+  radial-gradient(100% 90% at 100% 0%,rgba(169,139,255,.48) 0%,transparent 60%),
+  radial-gradient(90% 80% at 60% 125%,rgba(60,200,215,.32) 0%,transparent 60%),#0c182b}
+.hero::before{content:"";position:absolute;inset:-30% -40%;background:linear-gradient(105deg,transparent 28%,rgba(95,240,176,.34) 42%,rgba(122,217,245,.22) 52%,rgba(169,139,255,.26) 62%,transparent 76%);filter:blur(26px);animation:aurora 16s ease-in-out infinite alternate}
+.hero>*{position:relative}
+@keyframes aurora{from{transform:translateX(-14%) skewX(-6deg)}to{transform:translateX(14%) skewX(6deg)}}
+@media (prefers-reduced-motion:reduce){.hero::before{animation:none}}
+.hero-k{color:#c4ffe6;font-size:15px;font-weight:600}
 .hero-t{font-size:52px;line-height:1.08;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-1px;margin-top:2px}
 .hero-w{font-size:20px;line-height:1.35;font-weight:600;margin-top:4px;display:flex;gap:8px;align-items:flex-start}
-.hero-w svg.i{width:24px;height:24px;margin-top:2px;color:#bfe6ec}
-.hero .btn{background:#fff;color:var(--ice)}
+.hero-w svg.i{width:24px;height:24px;margin-top:2px;color:#d5f3ff}
+.hero .btn{background:rgba(255,255,255,.94);color:#0a2030}
 
 /* 天气、风、极光、路况：一排小图 */
 .conds{display:flex;background:var(--sf);border-radius:18px;padding:14px 4px}
@@ -55,7 +69,7 @@ main{padding:8px 16px 28px}
 .cond span{font-size:12px;color:var(--tx2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;padding:0 4px}
 .bars{display:flex;align-items:flex-end;gap:3px;height:30px;padding-bottom:5px}
 .bars i{width:5px;border-radius:2px;background:var(--line)}
-.bars i.on{background:var(--tx2)}.bars.ok i.on{background:var(--aur)}
+.bars i.on{background:var(--tx2)}.bars.ok i.on{background:linear-gradient(var(--vio),var(--aur))}
 .stamp{color:var(--tx2);font-size:12px;margin:6px 4px 0;text-align:right}
 .cond[data-road]{cursor:pointer}
 .roadlist{font-size:14px;color:var(--tx2);margin:8px 4px 0;padding-left:20px}
@@ -65,11 +79,12 @@ main{padding:8px 16px 28px}
 .daybar{margin:0 2px 6px}
 .daybar .track{position:relative;height:10px;border-radius:5px;background:var(--sf2)}
 .daybar .sunlit{position:absolute;top:0;bottom:0;background:var(--sunlit);border-radius:5px}
-.daybar .tick{position:absolute;top:3px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--tx);opacity:.55}
-.daybar .nowline{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1.5px;border-radius:2px;background:var(--aur)}
+.daybar .tick{position:absolute;top:3px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--tx);opacity:.6}
+.daybar .sunlit~.tick{mix-blend-mode:normal}
+.daybar .nowline{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1.5px;border-radius:2px;background:var(--aur);box-shadow:0 0 8px var(--aur)}
 .daybar .scale{position:relative;height:20px;font-size:12px;color:var(--tx2);font-variant-numeric:tabular-nums}
 .daybar .scale span{position:absolute;top:3px;transform:translateX(-50%);white-space:nowrap}
-.daybar .scale svg.i{width:13px;height:13px;vertical-align:-2px;margin-right:2px;color:#d98324}
+.daybar .scale svg.i{width:13px;height:13px;vertical-align:-2px;margin-right:2px;color:var(--sul)}
 
 /* 时间轴：时间、类型图标、标题；细节点开再看 */
 .tl{list-style:none;margin:4px 0 0;padding:4px 14px;background:var(--sf);border-radius:18px}
@@ -82,7 +97,7 @@ main{padding:8px 16px 28px}
 .dot svg.i{width:16px;height:16px;vertical-align:0}
 .dot.k-x{width:10px;height:10px;margin:9px}
 .dot.k-sight{border-color:var(--ice2);color:var(--ice);background:var(--icebg)}
-.dot.num{background:var(--tx);color:#fff;border-color:var(--tx)}
+.dot.num{background:var(--tx);color:var(--bg);border-color:var(--tx)}
 .tl .w{font-size:16px;line-height:28px;min-width:0}
 .tl li.has .w{cursor:pointer}
 .tl li.has .w::after{content:"";display:inline-block;width:6px;height:6px;border-right:1.5px solid var(--tx2);border-bottom:1.5px solid var(--tx2);transform:rotate(45deg);margin:0 0 3px 8px}
@@ -96,7 +111,7 @@ main{padding:8px 16px 28px}
 .tl li.pastbtn::before{display:none}
 .tl li.pastbtn button{border:0;background:none;color:var(--tx2);font-size:14px;text-align:left;padding:6px 0}
 .tl.fold li.now::before{top:22px}
-.tl li.now .dot{background:var(--aur);border-color:var(--aur);color:#fff}
+.tl li.now .dot{background:var(--aur);border-color:var(--aur);color:var(--bg);box-shadow:0 0 0 4px rgba(95,240,176,.16)}
 .tl li.now .t{color:var(--aur)}
 .tl li.now .w{font-weight:700}.tl li.now .n{font-weight:400}
 .tl.stops li{grid-template-columns:28px 1fr 40px}.tl.stops li::before{left:13.5px}
@@ -116,8 +131,8 @@ main{padding:8px 16px 28px}
 .meals .nav{margin-top:0}
 
 /* 情况有变时：收起来 */
-details.tips{margin:10px 0 0;background:#fdeedd;border-radius:18px;padding:0 14px;font-size:15px}
-details.tips summary{list-style:none;padding:12px 0;font-weight:600;color:#8a4b00;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+details.tips{margin:10px 0 0;background:rgba(255,194,102,.10);border-radius:18px;padding:0 14px;font-size:15px}
+details.tips summary{list-style:none;padding:12px 0;font-weight:600;color:var(--sul);cursor:pointer;display:flex;justify-content:space-between;align-items:center}
 details.tips summary::-webkit-details-marker{display:none}
 details.tips summary::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-right:4px}
 details.tips[open] summary::after{transform:rotate(-135deg)}
@@ -130,7 +145,7 @@ details.tips p{margin:0 0 12px}
 
 /* 按钮 */
 .btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-.btn{flex:1;min-width:120px;min-height:50px;display:flex;justify-content:center;align-items:center;gap:8px;text-align:center;text-decoration:none;border:0;border-radius:16px;padding:10px 12px;font-size:17px;font-weight:600;background:var(--ice);color:#fff}
+.btn{flex:1;min-width:120px;min-height:50px;display:flex;justify-content:center;align-items:center;gap:8px;text-align:center;text-decoration:none;border:0;border-radius:16px;padding:10px 12px;font-size:17px;font-weight:600;background:var(--ice);color:#06202e}
 .btn svg.i{vertical-align:0}
 .btn.alt{background:var(--sf);color:var(--tx)}
 .btn.call{flex-direction:column;gap:0;background:var(--red);color:#fff;font-size:13px;font-weight:500;padding:12px}
@@ -150,8 +165,8 @@ details.day.past summary{opacity:.5}
 details.day .body{padding:0 0 16px}
 details.day .tl,details.day .meals,details.day .stay{background:none;padding-left:0;padding-right:0;border-radius:0}
 details.day .stay{border-top:1px solid var(--line);margin-top:0}
-details.day .btn.alt,details.day details.tips{background:var(--bg)}
-details.day details.tips{background:#fdeedd}
+details.day .btn.alt{background:var(--sf2)}
+details.day details.tips{background:rgba(255,194,102,.10)}
 details.day .sech{margin:0 0 8px}
 
 /* 须知 */
@@ -173,16 +188,16 @@ ul.plain{margin:0;padding-left:20px}ul.plain li{margin:6px 0}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;border:1.5px solid var(--line);background:var(--sf);color:var(--tx);border-radius:999px;padding:6px 14px;font-size:14px;font-variant-numeric:tabular-nums}
-.chip.on{background:var(--tx);color:#fff;border-color:var(--tx) !important;font-weight:600}
-.map-wrap{position:relative;height:60vh;min-height:340px;border-radius:20px;overflow:hidden;background:#b9dbe3}
+.chip.on{background:var(--tx);color:var(--bg);border-color:var(--tx) !important;font-weight:600}
+.map-wrap{position:relative;height:60vh;min-height:340px;border-radius:20px;overflow:hidden;background:#0a1524}
 #map{width:100%;height:100%;touch-action:none;display:block}
 .map-btns{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:8px}
-.map-btns button{width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.95);color:var(--tx);font-size:20px;box-shadow:0 1px 4px rgba(20,33,42,.18)}
+.map-btns button{width:42px;height:42px;border-radius:50%;border:0;background:rgba(23,37,57,.94);color:var(--tx);font-size:20px}
 .map-btns button.on{color:var(--aur)}
 #mapList{margin-top:10px}
 
 /* 地点弹层 */
-.sheet{position:fixed;inset:0;z-index:20;background:rgba(20,33,42,.4);display:none;align-items:flex-end}
+.sheet{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.55);display:none;align-items:flex-end}
 .sheet.show{display:flex}
 .sheet-card{width:100%;background:var(--sf);border-radius:24px 24px 0 0;padding:18px 18px calc(20px + var(--safe-b));max-height:75vh;overflow:auto}
 .sheet-card h3{font-size:19px;margin:0 40px 8px 0}
@@ -190,7 +205,7 @@ ul.plain{margin:0;padding-left:20px}ul.plain li{margin:6px 0}
 .sheet-card .btn.alt{background:var(--sf2)}
 
 /* 底栏 */
-nav#tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;background:rgba(251,253,253,.97);border-top:1px solid var(--line);padding-bottom:var(--safe-b)}
+nav#tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;background:rgba(7,14,26,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding-bottom:var(--safe-b)}
 nav#tabs button{flex:1;border:0;background:none;color:var(--tx2);font-size:12px;padding:8px 0 7px;display:flex;flex-direction:column;align-items:center;gap:2px}
 nav#tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-nav#tabs button.on{color:var(--ice);font-weight:600}
+nav#tabs button.on{color:var(--aur);font-weight:600}
