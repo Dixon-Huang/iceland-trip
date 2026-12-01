@@ -35,8 +35,14 @@ const ROADS = {
   // Vík → 雷克雅未克
   "2026-12-06": { roads: [], ring: ["Reynisfjall", "Dyrhólavegur - ", "Steinar", "Markarfljót", "Hvolsvöllur", "Hella - Þjórsá", "Þjórsá", "Selfoss - Hveragerði", "Hellisheiði", "Fossvellir", "Nesjavallaleið", "Rauðavatn"] },
   "2026-12-07": { roads: [], ring: [] },
-  // Reykjanes 半岛
-  "2026-12-08": { roads: ["Krýsuvíkurvegur", "Suðurstrandarvegur", "Nesvegur", "Grindavíkurvegur", "Reykjanesbraut", "Hafnavegur"], ring: [], ex: ["Selvogur", "sýslumörk"] },
+  // 雷克雅未克 → Hvalfjörður 隧道 → Borgarnes → 54 → 56 Vatnaleið → 北岸 54 → 574 绕西端 → 南岸 54 → 原路回 → 41 去 KEF
+  "2026-12-08": {
+    roads: ["Hafnarfjall", "Snæfellsnesvegur Hringvegur - Hítará", "Snæfellsnesvegur Hítará - Heydalsvegur", "Snæfellsnesvegur: Heydalur - Vegamót",
+            "Snæfellsnesv.: Vegamót, Vatnaleið - Fróðárheiði", "Vatnaleið", "Snæfellsnesvegur: Grundarfjörður - Vatnaleið", "Grundarfjörður - Ólafsvík",
+            "Útnesvegur", "Reykjanesbraut"],
+    ring: ["Vesturlandsvegur", "Þingvallavegur - Hvalfjarðargöng", "Hvalfjarðargöng - Grundartangi", "Grundartangi - Melasveitarvegur"],
+    ex: ["Vatnaleið - Stykkishólmur"]
+  },
   "2026-12-09": { roads: [], ring: [] }
 };
 const COND_ZH = {
@@ -166,7 +172,6 @@ for (const d of T.days) {
 }
 // 路况调试：列出 1 号公路的路段名，方便核对筛选关键词
 if (feed) out.ringSections = [...new Set(feed.filter(r => /^Hringvegur/.test(r.FulltNafnButs || "")).map(r => r.FulltNafnButs))];
-if (feed) out.otherSections = [...new Set(feed.filter(r => !/^Hringvegur/.test(r.FulltNafnButs || "")).map(r => r.FulltNafnButs))];
 out.sources = { road: !!feed, kp: !!kp, imo: !!imo };
 
 fs.mkdirSync(new URL("../data/", import.meta.url), { recursive: true });
