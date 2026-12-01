@@ -10,7 +10,7 @@ if (!T) { document.body.innerHTML = '<p style="padding:24px">行程文件格式�
 const P = T.places, S = window.MAP_SHAPE;
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const DAY_COLORS = ["#1f7fd1", "#0f9d6b", "#c98300", "#d6457a", "#7a4fd6", "#e06a1b", "#4f8f12", "#5d6f7a"];
+const DAY_COLORS = ["#0b6e84", "#5d8a24", "#dd7d16", "#7a58c2", "#cf3a2b", "#12a074", "#2460ad", "#4a5a64"];
 
 /* ---------- 时间：冰岛时间 = UTC ---------- */
 function isNow() { const d = new Date(); return { date: d.toISOString().slice(0, 10), min: d.getUTCHours() * 60 + d.getUTCMinutes() }; }
@@ -318,8 +318,8 @@ function drawMap() {
   const box = svg.getBoundingClientRect(); const px = vb.w / (box.width || 360); // 每个屏幕像素对应的地图单位
   const r = 9 * px, fs = 12 * px, sw = 3 * px;
   const days = mapDay ? [mapDay] : T.days.map(d => d.date);
-  let h = `<rect x="-50" y="-50" width="${S.W + 100}" height="${S.H + 100}" fill="#d6e7ef"/>`;
-  h += `<path d="${S.d}" fill="#fbfcfb" stroke="#9fb5c1" stroke-width="${px}"/>`;
+  let h = `<rect x="-50" y="-50" width="${S.W + 100}" height="${S.H + 100}" fill="#b9dbe3"/>`;
+  h += `<path d="${S.d}" fill="#f7fbfb" stroke="#86aab6" stroke-width="${px}"/>`;
   days.forEach(dd => {
     const ci = T.days.findIndex(x => x.date === dd); const pts = (T.routes[dd] || []).map(([a, b]) => proj(a, b));
     if (pts.length > 1) h += `<polyline points="${pts.map(p => p.join(",")).join(" ")}" fill="none" stroke="${DAY_COLORS[ci]}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round" opacity=".9"/>`;
@@ -346,27 +346,27 @@ function drawMap() {
   pts.forEach(({ k, n, p, x, y }) => {
     const ci = mapDay ? T.days.findIndex(d => d.date === mapDay) : T.days.findIndex(d => d.items.some(it => it.p === k) || d.sleep === k);
     const col = DAY_COLORS[Math.max(0, ci)];
-    let m = `<g class="mk" data-place="${k}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="${r * 1.6}" fill="transparent"/><circle cx="${x}" cy="${y}" r="${mr}" fill="${p.k === "hotel" ? "#14212a" : col}" stroke="#ffffff" stroke-width="${px * 1.5}"/>`;
+    let m = `<g class="mk" data-place="${k}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="${r * 1.6}" fill="transparent"/><circle cx="${x}" cy="${y}" r="${mr}" fill="${p.k === "hotel" ? "#17222b" : col}" stroke="#ffffff" stroke-width="${px * 1.5}"/>`;
     if (mapDay) m += `<text x="${x}" y="${y + fs * .36}" font-size="${fs}" text-anchor="middle" font-weight="700" fill="#ffffff">${mkLabel(mapDay, n)}</text>`;
     m += `</g>`;
     markH = m + markH; // 靠前的站点画在上层，出发地不被盖住
-    if (stopLabels) { const b = place(x, y, short(p), fs, mr * 1.4, ["r", "l", "br", "tr", "bl", "tl", "b", "t"]); if (b) labelH += txt(b, short(p), fs, "#14212a"); }
+    if (stopLabels) { const b = place(x, y, short(p), fs, mr * 1.4, ["r", "l", "br", "tr", "bl", "tl", "b", "t"]); if (b) labelH += txt(b, short(p), fs, "#17222b"); }
   });
   const tier = vb.w > 250 ? 1 : vb.w > 110 ? 2 : 3;
   const bf = 11 * px;
   GEO.filter(g => g[4] <= tier).forEach(([name, lat, lon, kind]) => {
     const [x, y] = proj(lat, lon);
     if (x < vb.x || x > vb.x + vb.w || y < vb.y || y > vb.y + vb.h) return;
-    if (kind === "ice") { const b = place(x, y, name, bf, 0, ["c"]); if (b) baseH += txt(b, name, bf, "#4f8fb3", 'font-style="italic"'); return; }
+    if (kind === "ice") { const b = place(x, y, name, bf, 0, ["c"]); if (b) baseH += txt(b, name, bf, "#2a8a99", 'font-style="italic"'); return; }
     const dot = { x: x - 3 * px, y: y - 3 * px, w: 6 * px, h: 6 * px };
     const b = place(x, y, name, bf, 6 * px, ["r", "l", "tr", "br", "tl", "bl", "t", "b"]);
-    if (b) { if (!hit(dot)) baseH += `<rect x="${x - 2 * px}" y="${y - 2 * px}" width="${4 * px}" height="${4 * px}" fill="#5d6f7a"/>`; baseH += txt(b, name, bf, "#5d6f7a"); }
+    if (b) { if (!hit(dot)) baseH += `<rect x="${x - 2 * px}" y="${y - 2 * px}" width="${4 * px}" height="${4 * px}" fill="#566972"/>`; baseH += txt(b, name, bf, "#566972"); }
   });
   h += baseH + markH + labelH;
   // 比例尺
   const kmU = 1 / 1.1119; const nice = [1, 2, 5, 10, 20, 50, 100, 200].find(k => k * kmU / px >= 50) || 200;
   const sx = vb.x + 12 * px, sy = vb.y + vb.h - 12 * px, sl = nice * kmU;
-  h += `<path d="M${sx} ${sy - 4 * px}V${sy}H${sx + sl}V${sy - 4 * px}" fill="none" stroke="#5d6f7a" stroke-width="${px * 1.5}"/><text x="${sx + sl + 5 * px}" y="${sy}" font-size="${10 * px}" fill="#5d6f7a">${nice} km</text>`;
+  h += `<path d="M${sx} ${sy - 4 * px}V${sy}H${sx + sl}V${sy - 4 * px}" fill="none" stroke="#566972" stroke-width="${px * 1.5}"/><text x="${sx + sl + 5 * px}" y="${sy}" font-size="${10 * px}" fill="#566972">${nice} km</text>`;
   if (gpsPos) { const [x, y] = proj(gpsPos.lat, gpsPos.lon); h += `<circle cx="${x}" cy="${y}" r="${r * 2.2}" fill="rgba(124,196,255,.25)"/><circle cx="${x}" cy="${y}" r="${r * .8}" fill="#2f8cff" stroke="#fff" stroke-width="${px * 2}"/>`; }
   svg.setAttribute("viewBox", `${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
   svg.innerHTML = h;

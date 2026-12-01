@@ -1,8 +1,12 @@
-/* 配色取自冰岛的白天：雪地底色、玄武岩黑字。冰川蓝只给能点的东西，苔藓绿只给"现在"和好消息，硫磺黄是提醒，红是危险 */
+/* 配色取自冬天的冰河湖 Jökulsárlón：
+   底色是冰川融水的乳蓝，卡片是雪白，字是黑沙滩的玄武岩色；
+   冰川深处的青蓝给能点的东西和第一屏；极光绿只给"现在"和好消息；
+   十二月低太阳的杏橙给日照和提醒；小镇铁皮屋顶的红给危险。 */
 :root{
-  --bg:#f2f5f6; --sf:#ffffff; --sf2:#e8eef1; --line:#dbe3e7;
-  --tx:#14212a; --tx2:#5d6f7a;
-  --ice:#1570b8; --aur:#0f9d6b; --sul:#b77a00; --red:#d2402f; --sunlit:#ffe08a;
+  --bg:#dcebee; --sf:#fbfdfd; --sf2:#e6f0f2; --line:#cddde1;
+  --tx:#17222b; --tx2:#566972;
+  --ice:#0b6e84; --ice2:#2aa3b0; --icebg:#dff0f3;
+  --aur:#12a074; --sul:#b8690a; --red:#cf3a2b; --sunlit:#f6b266;
   --safe-b:env(safe-area-inset-bottom,0px); --safe-t:env(safe-area-inset-top,0px);
   color-scheme:light;
 }
@@ -32,11 +36,12 @@ main{padding:8px 16px 28px}
 .lead{color:var(--tx2);font-size:15px;margin:0 0 10px}
 
 /* 首页第一屏：接下来做什么 */
-.hero{background:var(--sf);border-radius:22px;padding:18px 20px 18px}
-.hero-k{color:var(--aur);font-size:15px;font-weight:600}
+.hero{background:linear-gradient(150deg,#0a566c 0%,#0b6e84 45%,#2aa3b0 100%);color:#fff;border-radius:22px;padding:18px 20px 18px}
+.hero-k{color:#c9f3e4;font-size:15px;font-weight:600}
 .hero-t{font-size:52px;line-height:1.08;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-1px;margin-top:2px}
 .hero-w{font-size:20px;line-height:1.35;font-weight:600;margin-top:4px;display:flex;gap:8px;align-items:flex-start}
-.hero-w svg.i{width:24px;height:24px;margin-top:2px;color:var(--tx2)}
+.hero-w svg.i{width:24px;height:24px;margin-top:2px;color:#bfe6ec}
+.hero .btn{background:#fff;color:var(--ice)}
 
 /* 天气、风、极光、路况：一排小图 */
 .conds{display:flex;background:var(--sf);border-radius:18px;padding:14px 4px}
@@ -62,7 +67,7 @@ main{padding:8px 16px 28px}
 .daybar .nowline{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1.5px;border-radius:2px;background:var(--aur)}
 .daybar .scale{position:relative;height:20px;font-size:12px;color:var(--tx2);font-variant-numeric:tabular-nums}
 .daybar .scale span{position:absolute;top:3px;transform:translateX(-50%);white-space:nowrap}
-.daybar .scale svg.i{width:13px;height:13px;vertical-align:-2px;margin-right:2px;color:var(--sul)}
+.daybar .scale svg.i{width:13px;height:13px;vertical-align:-2px;margin-right:2px;color:#d98324}
 
 /* 时间轴：时间、类型图标、标题；细节点开再看 */
 .tl{list-style:none;margin:4px 0 0;padding:4px 14px;background:var(--sf);border-radius:18px}
@@ -74,7 +79,7 @@ main{padding:8px 16px 28px}
 .dot{position:relative;width:28px;height:28px;border-radius:50%;background:var(--sf);border:1px solid var(--line);color:var(--tx2);display:grid;place-items:center;font-size:13px;font-weight:700}
 .dot svg.i{width:16px;height:16px;vertical-align:0}
 .dot.k-x{width:10px;height:10px;margin:9px}
-.dot.k-sight{border-color:var(--ice);color:var(--ice);background:#e9f3fb}
+.dot.k-sight{border-color:var(--ice2);color:var(--ice);background:var(--icebg)}
 .dot.num{background:var(--tx);color:#fff;border-color:var(--tx)}
 .tl .w{font-size:16px;line-height:28px;min-width:0}
 .tl li.has .w{cursor:pointer}
@@ -94,7 +99,7 @@ main{padding:8px 16px 28px}
 .tl li.now .w{font-weight:700}.tl li.now .n{font-weight:400}
 .tl.stops li{grid-template-columns:28px 1fr 40px}.tl.stops li::before{left:13.5px}
 .tl.stops .n{display:block}
-.nav{border:0;background:#e9f3fb;color:var(--ice);border-radius:50%;width:40px;height:40px;display:grid;place-items:center;padding:0;margin-top:-6px}
+.nav{border:0;background:var(--icebg);color:var(--ice);border-radius:50%;width:40px;height:40px;display:grid;place-items:center;padding:0;margin-top:-6px}
 .nav svg.i{vertical-align:0}
 
 /* 住处、三餐 */
@@ -109,8 +114,8 @@ main{padding:8px 16px 28px}
 .meals .nav{margin-top:0}
 
 /* 情况有变时：收起来 */
-details.tips{margin:10px 0 0;background:#fdf5df;border-radius:18px;padding:0 14px;font-size:15px}
-details.tips summary{list-style:none;padding:12px 0;font-weight:600;color:#7a5200;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+details.tips{margin:10px 0 0;background:#fdeedd;border-radius:18px;padding:0 14px;font-size:15px}
+details.tips summary{list-style:none;padding:12px 0;font-weight:600;color:#8a4b00;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
 details.tips summary::-webkit-details-marker{display:none}
 details.tips summary::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-right:4px}
 details.tips[open] summary::after{transform:rotate(-135deg)}
@@ -144,7 +149,7 @@ details.day .body{padding:0 0 16px}
 details.day .tl,details.day .meals,details.day .stay{background:none;padding-left:0;padding-right:0;border-radius:0}
 details.day .stay{border-top:1px solid var(--line);margin-top:0}
 details.day .btn.alt,details.day details.tips{background:var(--bg)}
-details.day details.tips{background:#fdf5df}
+details.day details.tips{background:#fdeedd}
 details.day .sech{margin:0 0 8px}
 
 /* 须知 */
@@ -167,7 +172,7 @@ ul.plain{margin:0;padding-left:20px}ul.plain li{margin:6px 0}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;border:1.5px solid var(--line);background:var(--sf);color:var(--tx);border-radius:999px;padding:6px 14px;font-size:14px;font-variant-numeric:tabular-nums}
 .chip.on{background:var(--tx);color:#fff;border-color:var(--tx) !important;font-weight:600}
-.map-wrap{position:relative;height:60vh;min-height:340px;border-radius:20px;overflow:hidden;background:#d6e7ef}
+.map-wrap{position:relative;height:60vh;min-height:340px;border-radius:20px;overflow:hidden;background:#b9dbe3}
 #map{width:100%;height:100%;touch-action:none;display:block}
 .map-btns{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:8px}
 .map-btns button{width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.95);color:var(--tx);font-size:20px;box-shadow:0 1px 4px rgba(20,33,42,.18)}
@@ -183,7 +188,7 @@ ul.plain{margin:0;padding-left:20px}ul.plain li{margin:6px 0}
 .sheet-card .btn.alt{background:var(--sf2)}
 
 /* 底栏 */
-nav#tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;background:rgba(255,255,255,.96);border-top:1px solid var(--line);padding-bottom:var(--safe-b)}
+nav#tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;background:rgba(251,253,253,.97);border-top:1px solid var(--line);padding-bottom:var(--safe-b)}
 nav#tabs button{flex:1;border:0;background:none;color:var(--tx2);font-size:12px;padding:8px 0 7px;display:flex;flex-direction:column;align-items:center;gap:2px}
 nav#tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 nav#tabs button.on{color:var(--ice);font-weight:600}
