@@ -11,7 +11,6 @@ window.TRIP = {
     bluecar:    { n: "Blue Car 机场办公室", q: "Blue Car Rental, Blikavöllur 3, Keflavík Airport", lat: 63.996, lon: -22.623, k: "car" },
     selfoss:    { n: "Hotel Selfoss", q: "Hotel Selfoss, Eyravegur 2, Selfoss", lat: 63.936, lon: -20.999, k: "hotel" },
     kronan:     { n: "Krónan 超市（Selfoss）", q: "Krónan Selfoss", lat: 63.935, lon: -20.993, k: "shop" },
-    kfcselfoss: { n: "KFC Selfoss", q: "KFC, Austurvegur 46, Selfoss", lat: 63.937, lon: -20.988, k: "food" },
     kaffikrus:  { n: "Kaffi Krús", q: "Kaffi Krús, Austurvegur 7, Selfoss", lat: 63.934, lon: -20.996, k: "food" },
     tryggva:    { n: "Tryggvaskáli 餐厅", q: "Tryggvaskáli, Selfoss", lat: 63.937, lon: -21.003, k: "food" },
     thingvellir:{ n: "Þingvellir 国家公园（P1 游客中心）", q: "Hakið Visitor Centre, Þingvellir", lat: 64.256, lon: -21.129, k: "sight" },
@@ -85,7 +84,7 @@ window.TRIP = {
     {
       date: "2026-12-02", wd: "周三", title: "慕尼黑 → KEF → Selfoss",
       lead: "落地时天已经黑了，今天只做三件事：取车、开到 Selfoss、采购并吃晚饭。",
-      meals: [{ k: "早餐", w: "出发前自理" }, { k: "午餐", w: "慕尼黑机场或飞机上" }, { k: "晚餐", t: "19:45", w: "KFC Selfoss", p: "kfcselfoss" }],
+      meals: [{ k: "早餐", w: "出发前自理" }, { k: "午餐", w: "慕尼黑机场或飞机上" }, { k: "晚餐", t: "19:45", w: "Kaffi Krús（Selfoss）", p: "kaffikrus" }],
       sleep: "selfoss", drive: "约 1.5 小时（夜路）", sun: "日出约 11:00 · 日落约 15:45",
       items: [
         { t: "10:45", w: "到慕尼黑机场 T1", n: "德国时间，提前 2 小时" },
@@ -95,7 +94,7 @@ window.TRIP = {
         { t: "16:45", w: "取车（到 17:30）", n: "绕车拍视频；确认冬季轮胎、加汽油还是柴油、碎石险和车门险是否包含" },
         { t: "17:30", w: "出发去 Selfoss", n: "约 1.5 小时，全程夜路；要翻 Hellisheiði 山口，出发前看 road.is", p: "selfoss" },
         { t: "19:00", w: "Krónan 超市采购", n: "买 3 天早餐、零食、水，以及 12/5 路上吃的", p: "kronan" },
-        { t: "19:45", w: "晚餐：KFC Selfoss（Austurvegur 46）", n: "每天 11:00–22:00；备选 Kaffi Krús", p: "kfcselfoss" },
+        { t: "19:45", w: "晚餐：Kaffi Krús", n: "就在 Krónan 旁边，推荐鸭肉披萨；备选 Tommi's Burger Joint（营业到 21:00）", p: "kaffikrus" },
         { t: "20:30", w: "入住 Hotel Selfoss", n: "顺路在有人值守的 N1 买一张预付加油卡", p: "selfoss" },
         { t: "21:00", w: "可选：看极光", n: "累了就睡" }
       ],
