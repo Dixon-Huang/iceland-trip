@@ -21,7 +21,9 @@ function dayIndexForToday() {
   if (i >= 0) return { i, phase: "during" };
   return date < T.start ? { i: 0, phase: "before" } : { i: T.days.length - 1, phase: "after" };
 }
-const fmtDate = d => `${+d.slice(5, 7)}/${+d.slice(8, 10)}`;
+const fmtDate = d => `${+d.slice(5, 7)}月${+d.slice(8, 10)}日`;
+const dayNum = d => +d.slice(8, 10);
+const fmtRange = (a, b) => a === b ? fmtDate(a) : a.slice(0, 7) === b.slice(0, 7) ? `${+a.slice(5, 7)}月${dayNum(a)}–${dayNum(b)}日` : `${fmtDate(a)}–${fmtDate(b)}`;
 
 /* ---------- 导航链接 ---------- */
 const gmaps = q => `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(q)}&travelmode=driving`;
@@ -185,27 +187,24 @@ function renderToday() {
       ${dayBar(d, phase === "during")}
       ${timeline(d, phase === "during")}
       ${stayRow(d)}
-      <div class="btnrow"><button class="btn alt" data-goto-map="${d.date}">${svgI(I.map)}地图</button></div>
       ${tipsHtml(d)}</section>
     ${nx ? `<button class="nextday" data-goto-plan="${nx.date}"><span class="k">明天</span><b>${esc(nx.title)}</b>${condMini(nx.date)}</button>` : ""}`;
-  $("#topSub").textContent = phase === "during" ? `${fmtDate(d.date)} ${d.wd}　${new Date().toISOString().slice(11, 16)}` : `${fmtDate(d.date)} ${d.wd}`;
 }
 
 /* ---------- 行程 ---------- */
 function renderPlan() {
   const { i, phase } = dayIndexForToday();
-  $("#v-plan").innerHTML = T.days.map((d, k) => {
+  $("#v-plan").innerHTML = `<div class="month">${+T.start.slice(0, 4)} 年 ${+T.start.slice(5, 7)} 月</div><div class="days">` + T.days.map((d, k) => {
     const st = phase === "during" ? (k < i ? "past" : k === i ? "today" : "") : phase === "after" ? "past" : "";
     return `<details class="day ${st}" data-day="${d.date}" ${st === "today" ? "open" : ""}>
-      <summary><span class="d"><b>${fmtDate(d.date)}</b>${d.wd}</span><span class="ttl">${esc(d.title)}</span>${condMini(d.date)}</summary>
+      <summary><span class="d">${d.wd}<b>${dayNum(d.date)}</b></span><span class="ttl">${esc(d.title)}</span>${condMini(d.date)}</summary>
       <div class="body">
-        <div class="sech">${driveChip(d)}</div>
+        <div class="sech">${driveChip(d)}<button class="nav" data-goto-map="${d.date}" aria-label="在地图上看这天">${svgI(I.map)}</button></div>
         ${dayBar(d, false)}
         ${timeline(d, false)}
         ${mealsBlock(d)}${stayRow(d)}
-        <div class="btnrow"><button class="btn alt" data-goto-map="${d.date}">${svgI(I.map)}地图</button></div>
         ${tipsHtml(d)}</div>
-    </details>`; }).join("");
+    </details>`; }).join("") + `</div>`;
 }
 
 /* ---------- 须知 ---------- */
@@ -220,11 +219,11 @@ function renderInfo() {
 
   <section class="sec">
     <ul class="meals">
-      ${row("air", "12/2 FI533", "慕尼黑 13:00 → KEF 16:00")}
-      ${row("air", "12/9 FI532", "KEF 07:20 → 慕尼黑 12:05")}
+      ${row("air", "12月2日 FI533", "慕尼黑 13:00 → KEF 16:00")}
+      ${row("air", "12月9日 FI532", "KEF 07:20 → 慕尼黑 12:05")}
       ${row("car", "Blue Car", "Blikavöllur 3，05:00–02:00", "bluecar")}
-      ${hotels.map(x => row("hotel", `${fmtDate(x.from)}${x.to !== x.from ? "–" + fmtDate(x.to) : ""}`, esc(x.h.n), Object.keys(P).find(k => P[k] === x.h))).join("")}
-      ${row("sight", "12/5 冰洞 09:30–15:30", "Glacier Adventure，Hali 营地")}
+      ${hotels.map(x => row("hotel", fmtRange(x.from, x.to), esc(x.h.n), Object.keys(P).find(k => P[k] === x.h))).join("")}
+      ${row("sight", "12月5日 冰洞 09:30–15:30", "Glacier Adventure，Hali 营地")}
     </ul></section>
 
   <section class="sec">
@@ -375,7 +374,7 @@ function drawMap() {
 }
 function renderChips() {
   const chips = [`<button class="chip ${mapDay ? "" : "on"}" data-day="">全部</button>`].concat(T.days.map((d, i) =>
-    `<button class="chip ${mapDay === d.date ? "on" : ""}" data-day="${d.date}" style="${mapDay === d.date ? "" : `border-color:${DAY_COLORS[i]}`}">${fmtDate(d.date)}</button>`));
+    `<button class="chip ${mapDay === d.date ? "on" : ""}" data-day="${d.date}" style="${mapDay === d.date ? "" : `border-color:${DAY_COLORS[i]}`}">${dayNum(d.date)}日</button>`));
   $("#dayChips").innerHTML = chips.join("");
   // 当天地点编号列表（与地图上的数字对应）
   const ml = $("#mapList");
@@ -448,9 +447,8 @@ $("#sheet").addEventListener("click", e => { if (e.target.id === "sheet") closeS
 function switchView(v) {
   document.querySelectorAll(".view").forEach(s => s.classList.toggle("active", s.id === "v-" + v));
   document.querySelectorAll("#tabs button").forEach(b => { const on = b.dataset.v === v; b.classList.toggle("on", on); if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
-  const titles = { today: "冰岛", plan: "行程", map: "地图", info: "须知" };
-  $("#topTitle").textContent = titles[v]; window.scrollTo(0, 0);
-  if (v === "today") renderToday(); else $("#topSub").textContent = `${fmtDate(T.start)}–${fmtDate(T.end)}`;
+  window.scrollTo(0, 0);
+  if (v === "today") renderToday();
   if (v === "map") requestAnimationFrame(() => { if (!svg.getAttribute("viewBox")) fitTo(mapDay); drawMap(); });
 }
 $("#tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.v === "map" && !svg.getAttribute("viewBox")) { const { i, phase } = dayIndexForToday(); mapDay = phase === "during" ? T.days[i].date : null; renderChips(); } switchView(b.dataset.v); });
