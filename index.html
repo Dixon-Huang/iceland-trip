@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>冰岛行程</title>
-<meta name="theme-color" content="#0b1d2e">
+<meta name="theme-color" content="#0d1519">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -16,7 +16,7 @@
 </head>
 <body>
 <header id="top">
-  <div class="top-title" id="topTitle">冰岛行程</div>
+  <div class="top-title" id="topTitle">冰岛</div>
   <div class="top-sub" id="topSub"></div>
 </header>
 
@@ -34,9 +34,8 @@
         <button id="gps" aria-label="定位">◎</button>
       </div>
     </div>
-    <div class="card" id="mapList"></div>
+    <div id="mapList"></div>
   </section>
-  <section id="v-check" class="view"></section>
   <section id="v-info" class="view"></section>
 </main>
 
@@ -44,12 +43,11 @@
   <div class="sheet-card" id="sheetCard"></div>
 </div>
 
-<nav id="tabs">
-  <button data-v="today" class="on"><span class="ti">☀</span>今天</button>
-  <button data-v="plan"><span class="ti">☰</span>行程</button>
-  <button data-v="map"><span class="ti">⌖</span>地图</button>
-  <button data-v="check"><span class="ti">✓</span>清单</button>
-  <button data-v="info"><span class="ti">!</span>须知</button>
+<nav id="tabs" aria-label="页面">
+  <button data-v="today" class="on" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>今天</button>
+  <button data-v="plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6.5h12M8 12h12M8 17.5h12"/><circle cx="4" cy="6.5" r=".6"/><circle cx="4" cy="12" r=".6"/><circle cx="4" cy="17.5" r=".6"/></svg>行程</button>
+  <button data-v="map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>地图</button>
+  <button data-v="info"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r=".6"/></svg>须知</button>
 </nav>
 
 <script src="data.js"></script>

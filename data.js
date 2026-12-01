@@ -266,36 +266,6 @@ window.TRIP = {
     }
   ],
 
-  bookings: [
-    { id: "b1", t: "12/3 Friðheimar 午餐 14:00" },
-    { id: "b2", t: "12/3 晚餐 Tryggvaskáli 19:00" },
-    { id: "b3", t: "12/7 Sky Lagoon 16:30 入场" },
-    { id: "b4", t: "12/6 晚餐 Sjávargrillið 19:30" },
-    { id: "b5", t: "Blue Car 在线 check-in（取车前 24 小时以上）" }
-  ],
-
-  before: [
-    { id: "p1", t: "Google 地图下载离线地图：覆盖 KEF、雷克雅未克、黄金圈、南岸至 Hali、Borgarnes 和斯奈山半岛" },
-    { id: "p2", t: "装 Parka 停车 App 并绑卡" },
-    { id: "p3", t: "电话问发卡行：海外 4 位 PIN 怎么输" },
-    { id: "p4", t: "带好：中国驾照 + 翻译件、护照、实体信用卡" },
-    { id: "p5", t: "装 112 Iceland App（紧急求助）" },
-    { id: "p6", t: "收藏 road.is、vedur.is 极光预报页、safetravel.is" },
-    { id: "p7", t: "这个 App 断网打开一次，确认能离线使用" }
-  ],
-
-  packing: [
-    { id: "k1", t: "防水外套 + 防水裤" },
-    { id: "k2", t: "保暖中间层（抓绒/羽绒）、保暖内衣" },
-    { id: "k3", t: "防滑徒步鞋、厚袜子" },
-    { id: "k4", t: "帽子、手套、围巾" },
-    { id: "k5", t: "泳衣（Sky Lagoon）" },
-    { id: "k6", t: "车载手机支架、车充、充电宝" },
-    { id: "k7", t: "头灯或手电（天黑时间长）" },
-    { id: "k8", t: "保温杯" },
-    { id: "k9", t: "手机三脚架（拍极光）" }
-  ],
-
   daily: [
     "road.is：路况和封路",
     "vedur.is：风力预警，黄色以上重新考虑路线",
