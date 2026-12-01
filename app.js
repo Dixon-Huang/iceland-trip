@@ -35,13 +35,13 @@ const store = {
 
 /* ---------- 实时数据：路况 / 天气 / 极光 ---------- */
 const fmtTime = iso => { const d = new Date(iso); return `${d.getUTCMonth() + 1}/${d.getUTCDate()} ${String(d.getUTCHours()).padStart(2, "0")}:${String(d.getUTCMinutes()).padStart(2, "0")}`; };
-function liveBlock(date) {
+function liveBlock(date, showRoad = true) {
   const L = store.get("ice-live", null); const x = L && L.days && L.days[date];
   const d = T.days.find(v => v.date === date);
   const head = `<div class="lh"><b>${fmtDate(date)} ${d ? d.wd : ""}</b><span>${L ? "更新 " + fmtTime(L.updated) : "暂无数据"}</span></div>`;
   if (!x) return `<div class="live">${head}</div>`;
   const rows = [];
-  const r = date === new Date().toISOString().slice(0, 10) ? x.road : null; // 路况只在当天显示（冰岛时间即 UTC）
+  const r = showRoad && date === new Date().toISOString().slice(0, 10) ? x.road : null; // 路况只在首页、只在当天显示（冰岛时间即 UTC）
   if (r && r.total) {
     const cls = r.worstSev >= 4 ? "hi" : r.worstSev >= 2 ? "mid" : "ok";
     const bad = r.bad.map(b => `${esc(b.n.replace(/^Hringvegur:\s*/, "1号公路 "))}：${esc(b.zh)}`).join("<br>");
@@ -127,7 +127,7 @@ function renderPlan() {
       <summary><span class="d">${fmtDate(d.date)} ${d.wd}</span>${esc(d.title)}</summary>
       <div class="body"><p class="lead">${esc(d.lead)}</p>${metaHtml(d)}
         ${mealsBlock(d)}
-        ${liveBlock(d.date)}
+        ${liveBlock(d.date, false)}
         <div class="btnrow"><button class="btn alt" data-goto-map="${d.date}">在地图上看这天</button></div>
         ${timeline(d, false)}${tipsHtml(d)}</div>
     </details>`).join("");
