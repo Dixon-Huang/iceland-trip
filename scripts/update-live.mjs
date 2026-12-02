@@ -48,8 +48,12 @@ const ROADS = {
 const COND_ZH = {
   "Easily passable": "畅通", "Spots of ice": "局部结冰", "Slippery": "路滑", "Slushy": "雪泥", "Wet": "路面湿",
   "Snow": "积雪", "Snowy": "积雪", "Patchy snow": "局部积雪", "Impassable": "无法通行", "Closed": "封闭",
-  "Storm conditions": "暴风", "Not known": "未知", "Spots of slush": "局部雪泥", "Icy": "结冰", "Difficult driving conditions": "难行"
+  "Storm conditions": "暴风", "Not known": "未知", "Spots of slush": "局部雪泥", "Icy": "结冰", "Difficult driving conditions": "难行",
+  "snowfall": "下雪", "drifting snow": "吹雪", "blowing snow": "吹雪", "snow showers": "阵雪", "sleet": "雨夹雪", "rain": "下雨", "fog": "雾", "blizzard": "暴风雪", "strong wind": "大风"
 };
+// 接口里常见「路面/天气」连写，例如 Snow/snowfall、Spots of ice/snowfall：逐段翻译
+const COND_LC = Object.fromEntries(Object.entries(COND_ZH).map(([k, v]) => [k.toLowerCase(), v]));
+const condZh = s => String(s || "").split("/").map(x => COND_LC[x.trim().toLowerCase()] || x.trim()).filter(Boolean).join("，") || "未知";
 const SEV = s => /Closed|Impassable/i.test(s) ? 4 : /Storm/i.test(s) ? 4 : /Slippery|Snow|Icy|Slush|Difficult/i.test(s) ? 3 : /Spots of ice|patchy/i.test(s) ? 2 : /Not known/i.test(s) ? 1 : 0;
 
 function roadsForDay(feed, date) {
@@ -59,10 +63,10 @@ function roadsForDay(feed, date) {
     if ((cfg.ex || []).some(k => full.includes(k))) return false;
     if (/^Hringvegur/.test(full)) return cfg.ring.some(k => full.includes(k)); // 路名写法不统一：「Hringvegur:」「Hringvegur um …」「Hringvegur.」
     return cfg.roads.some(rd => full.startsWith(rd));
-  }).map(r => ({ n: r.FulltNafnButs, c: r.AstandLysingEn || "", zh: COND_ZH[r.AstandLysingEn] || r.AstandLysingEn || "未知", s: SEV(r.AstandLysingEn || ""), t: r.DagsSkrad }));
+  }).map(r => ({ n: r.FulltNafnButs, c: r.AstandLysingEn || "", zh: condZh(r.AstandLysingEn), s: SEV(r.AstandLysingEn || ""), t: r.DagsSkrad }));
   if (!segs.length) return { worst: null, bad: [], total: 0 };
   segs.sort((a, b) => b.s - a.s);
-  return { worst: segs[0].zh, worstSev: segs[0].s, bad: segs.filter(x => x.s >= 2).slice(0, 8), total: segs.length };
+  return { worst: segs[0].zh.split("，")[0], worstSev: segs[0].s, bad: segs.filter(x => x.s >= 2).slice(0, 8), total: segs.length };
 }
 
 /* ---------------- 天气 ---------------- */
@@ -172,6 +176,7 @@ for (const d of T.days) {
 }
 // 路况调试：列出 1 号公路的路段名，方便核对筛选关键词
 if (feed) out.ringSections = [...new Set(feed.filter(r => /^Hringvegur/.test(r.FulltNafnButs || "")).map(r => r.FulltNafnButs))];
+if (feed) out.dbg = { sample: feed[0], conds: [...new Set(feed.map(r => r.AstandLysingEn))] };
 out.sources = { road: !!feed, kp: !!kp, imo: !!imo };
 
 fs.mkdirSync(new URL("../data/", import.meta.url), { recursive: true });
