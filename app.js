@@ -81,13 +81,11 @@ function condRow(date) {
     c.push(`<div class="cond">${bars(lv, 4, a.level >= 2 ? "ok" : "")}<b class="${a.level >= 2 ? "ok" : ""}">极光${a.level >= 3 ? "高" : a.level === 2 ? "中" : a.level != null ? "低" : ""}</b><span>${a.cloud != null ? `云 ${a.cloud}%` : esc(a.text)}</span></div>`);
   }
   const r = date === new Date().toISOString().slice(0, 10) ? x.road : null; // 冰岛时间即 UTC
-  let roadMore = "";
   if (r && r.total) {
     const cl = r.worstSev >= 4 ? "bad" : r.worstSev >= 2 ? "warn" : "ok";
-    c.push(`<div class="cond"${r.bad.length ? ` data-road role="button" tabindex="0"` : ""}>${svgI(I.road, "big " + cl)}<b class="${cl}">${r.worstSev >= 2 ? esc(r.worst) : "畅通"}</b><span>${r.bad.length ? r.bad.length + " 段" : "路况"}</span></div>`);
-    if (r.bad.length) roadMore = `<ul class="roadlist" hidden>${r.bad.map(b => `<li>${esc(b.n.replace(/^Hringvegur[.:]*\s*/, "1 号公路 "))}：${esc(b.zh)}</li>`).join("")}</ul>`;
+    c.push(`<div class="cond" data-road role="button" tabindex="0">${svgI(I.road, "big " + cl)}<b class="${cl}">${r.worstSev >= 2 ? esc(r.worst) : "畅通"}</b><span>${r.bad.length ? r.bad.length + " 段" : "路况"}</span></div>`);
   }
-  return `<div class="conds">${c.join("")}</div>${roadMore}${L ? `<p class="stamp">${fmtTime(L.updated)} 更新</p>` : ""}`;
+  return `<div class="conds">${c.join("")}</div>${L ? `<p class="stamp">${fmtTime(L.updated)} 更新</p>` : ""}`;
 }
 // 行程页、明天预览用：图标加温度
 function condMini(date) {
@@ -443,6 +441,16 @@ function openPlace(k) {
 function closeSheet() { $("#sheet").classList.remove("show"); }
 $("#sheet").addEventListener("click", e => { if (e.target.id === "sheet") closeSheet(); });
 
+/* ---------- 路况弹层：今天要走的路段，加官方路况地图 ---------- */
+function openRoad() {
+  const x = liveDay(new Date().toISOString().slice(0, 10)), r = x && x.road; if (!r) return;
+  const rows = r.bad.map(b => `<li><span class="rd ${b.s >= 4 ? "bad" : "warn"}"></span><span class="v">${esc(b.n.replace(/^Hringvegur[.:]*\s*(um\s*)?/, "1 号公路 "))}<span class="k">${esc(b.zh)}</span></span></li>`).join("");
+  $("#sheetCard").innerHTML = `<button class="x" id="sx">×</button><h3>路况</h3>
+    <div class="btnrow"><a class="btn" href="https://umferdin.is/en">${svgI(I.map)}封路地图</a></div>
+    ${rows ? `<ul class="roads">${rows}</ul>` : `<p class="muted">${r.total} 个路段畅通</p>`}`;
+  $("#sheet").classList.add("show"); $("#sx").onclick = closeSheet;
+}
+
 /* ---------- 切换页面 & 事件代理 ---------- */
 function switchView(v) {
   document.querySelectorAll(".view").forEach(s => s.classList.toggle("active", s.id === "v-" + v));
@@ -453,7 +461,7 @@ function switchView(v) {
 }
 $("#tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.v === "map" && !svg.getAttribute("viewBox")) { const { i, phase } = dayIndexForToday(); mapDay = phase === "during" ? T.days[i].date : null; renderChips(); } switchView(b.dataset.v); });
 document.addEventListener("click", e => {
-  const rd = e.target.closest("[data-road]"); if (rd) { const l = document.querySelector(".roadlist"); if (l) l.hidden = !l.hidden; return; }
+  const rd = e.target.closest("[data-road]"); if (rd) { openRoad(); return; }
   const uf = e.target.closest("[data-unfold]"); if (uf) { uf.closest(".tl").classList.remove("fold"); return; }
   const w = e.target.closest(".tl li.has .w"); if (w) { const on = w.parentElement.classList.toggle("open"); w.setAttribute("aria-expanded", on); return; }
   const n = e.target.closest("[data-place]"); if (n && !n.classList.contains("mk")) { openPlace(n.dataset.place); return; }
