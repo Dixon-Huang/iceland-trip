@@ -47,7 +47,7 @@ const ROADS = {
 };
 const COND_ZH = {
   "Easily passable": "畅通", "Spots of ice": "局部结冰", "Slippery": "路滑", "Slushy": "雪泥", "Wet": "路面湿",
-  "Snow": "积雪", "Snowy": "积雪", "Patchy snow": "局部积雪", "Impassable": "无法通行", "Closed": "封闭",
+  "Wet snow": "湿雪", "Snow": "积雪", "Snowy": "积雪", "Patchy snow": "局部积雪", "Impassable": "无法通行", "Closed": "封闭",
   "Storm conditions": "暴风", "Not known": "未知", "Spots of slush": "局部雪泥", "Icy": "结冰", "Difficult driving conditions": "难行",
   "Difficult driving": "难行", "Difficult road conditions": "路况差", "snowshowers": "阵雪", "snowfall": "下雪", "drifting snow": "吹雪", "blowing snow": "吹雪", "snow showers": "阵雪", "sleet": "雨夹雪", "rain": "下雨", "fog": "雾", "blizzard": "暴风雪", "strong wind": "大风"
 };
