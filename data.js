@@ -118,7 +118,7 @@ window.TRIP = {
         { t: "11:30", w: "出发去 Efstidalur II", n: "约 35 分钟，经 Lyngdalsheiði 山口，路滑慢开", p: "efstidalur" },
         { t: "12:05", w: "Efstidalur II 农场冰淇淋（到 12:25）", n: "自家牛奶做的冰淇淋，隔着玻璃看牛", p: "efstidalur" },
         { t: "12:40", w: "Brúarfoss 蓝色瀑布（到 13:10）", n: "停车 750 ISK，Parka 付", p: "bruarfoss" },
-        { t: "13:25", w: "Geysir 地热区，等 Strokkur 喷发（到 13:55）", n: "Strokkur 几分钟喷一次，站上风处。停车 1,000 ISK，Parka 付；离开后 24 小时内可补付，未付加收 1,490 ISK", p: "geysir" },
+        { t: "13:25", w: "Geysir 地热区，等 Strokkur 喷发（到 13:55）", n: "Strokkur 几分钟喷一次，站上风处。停车 1,080 ISK（Parka 另收 89 手续费）；离开后 24 小时内可补付，未付加收 1,490 ISK", p: "geysir" },
         { t: "14:05", w: "Gullfoss 黄金瀑布（到 14:30）", n: "两级瀑布落进 70 米深峡谷，水雾大，穿防水裤。上层停车场 1,080 ISK，摄像头拍车牌，在售票亭或扫路牌二维码付；下层步道结冰就别下去", p: "gullfoss" },
         { t: "14:30", w: "午餐：Gullfosskaffi 羊肉汤（到 15:10）", n: "上层停车场旁边", p: "gullkaffi" },
         { t: "15:10", w: "开回 Selfoss", n: "约 1 小时，15:40 前后天黑，后半程夜路；想去 Friðheimar 吧台吃番茄冰淇淋可顺路停", p: "selfoss" },
