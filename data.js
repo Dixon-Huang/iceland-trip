@@ -45,6 +45,8 @@ window.TRIP = {
     sunvoyager: { n: "Sólfar 太阳航海者", q: "Sun Voyager, Reykjavík", lat: 64.148, lon: -21.922, k: "sight" },
     messinn:    { n: "Messinn 铁锅鱼", q: "Messinn, Lækjargata 6, Reykjavík", lat: 64.147, lon: -21.936, k: "food" },
     caruso:     { n: "Caruso 意大利菜", q: "Caruso, Austurstræti 22, Reykjavík", lat: 64.148, lon: -21.939, k: "food" },
+    urrida:     { n: "Urriðafoss 瀑布停车场（看极光）", q: "Urriðafoss", lat: 63.925, lon: -20.674, k: "sight" },
+    eyrar:      { n: "Eyrarbakki 海边（备选）", q: "Eyrarbakki", lat: 63.862, lon: -21.150, k: "sight" },
     grotta:     { n: "Grótta 灯塔（看极光）", q: "Grótta lighthouse", lat: 64.164, lon: -22.022, k: "sight" },
     borgarnes:  { n: "N1 加油站（Borgarnes）", q: "N1 Borgarnes, Brúartorg 1", lat: 64.543, lon: -21.914, k: "fuel" },
     budir:      { n: "Búðakirkja 黑教堂", q: "Búðakirkja, Búðir", lat: 64.822, lon: -23.384, k: "sight" },
@@ -108,16 +110,18 @@ window.TRIP = {
       items: [
         { t: "08:30", w: "早餐" },
         { t: "09:15", w: "出发去 Þingvellir 国家公园", n: "约 50 分钟，路上天还黑", p: "thingvellir" },
-        { t: "10:05", w: "Þingvellir（到 11:15）：从 P1 观景台走下大裂谷 Almannagjá，到 Öxarárfoss 小瀑布", n: "停车 1,000 ISK，当天所有停车场通用；机器或 checkit.is 付", p: "thingvellir" },
+        { t: "10:05", w: "Þingvellir（到 11:15）：P1 观景台 → 走下大裂谷 Almannagjá → Öxarárfoss 小瀑布", n: "两大板块之间的裂谷，冰岛议会 930 年起在此露天集会。P1 = Hakið 游客中心停车场。停车 1,000 ISK/天，P1–P5 通用；缴费机在游客中心、厕所楼、P2、P5，或 checkit.is", p: "thingvellir" },
         { t: "11:15", w: "出发去 Geysir", n: "约 1 小时" },
         { t: "12:00", w: "可选：Efstidalur II 农场吃冰淇淋（15 分钟）", n: "顺路，隔着玻璃看牛", p: "efstidalur" },
-        { t: "12:20", w: "Geysir 地热区，等 Strokkur 喷发（到 13:00）", n: "停车用 Parka 付", p: "geysir" },
-        { t: "13:10", w: "Gullfoss 黄金瀑布（到 13:35）", n: "上层停车场 1,080 ISK，摄像头拍车牌，在售票亭或扫路牌二维码付；下层步道结冰就别下去", p: "gullfoss" },
+        { t: "12:20", w: "Geysir 地热区，等 Strokkur 喷发（到 13:00）", n: "Strokkur 几分钟喷一次，站上风处。停车 1,000 ISK，Parka 付；离开后 24 小时内可补付，未付加收 1,490 ISK", p: "geysir" },
+        { t: "13:10", w: "Gullfoss 黄金瀑布（到 13:35）", n: "两级瀑布落进 70 米深峡谷，水雾大，穿防水裤。上层停车场 1,080 ISK，摄像头拍车牌，在售票亭或扫路牌二维码付；下层步道结冰就别下去", p: "gullfoss" },
         { t: "14:00", w: "午餐：Friðheimar 番茄温室餐厅（到 15:00）", n: "需提前订位；招牌是可续的番茄汤配现烤面包", p: "fridheimar" },
         { t: "15:00", w: "开回 Selfoss", n: "约 45 分钟，15:40 前后天黑", p: "selfoss" },
         { t: "16:00", w: "回酒店休息" },
         { t: "19:00", w: "晚餐：Tryggvaskáli", n: "Selfoss 最老的房子（1890 年）；冬季每天 17:30–22:00，建议订位", p: "tryggva" },
-        { t: "21:00", w: "看极光", n: "从 Selfoss 往外开 15 分钟，停进正规停车区" }
+        { t: "22:30", w: "看 vedur.is 极光页云量：Selfoss 附近有白色（无云）区域就出发" },
+        { t: "23:15", w: "看极光：Urriðafoss 停车场（到 02:30）", n: "1 号公路往东约 10 分钟；停车 750 ISK，Parka。Kp 峰值 00:00–03:00（预报 4.7–5）", p: "urrida" },
+        { t: "23:15", w: "备选：Eyrarbakki 海边", n: "Urriðafoss 阴天就往南开 15 分钟", p: "eyrar" }
       ],
       tips: ["Friðheimar：用地热全年种番茄的农场温室，餐厅就在温室里，坐在番茄藤中间吃饭。午餐 12:00–16:00，要单独订位；没订到可试吧台的简化菜单。"]
     },
