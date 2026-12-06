@@ -7,6 +7,7 @@ window.TRIP = {
   end: "2026-12-09",
 
   places: {
+    bluecarRvk: { n: "Blue Car 雷克雅未克网点", q: "Blue Car Rental Fiskislóð 22 Reykjavík", lat: 64.1569, lon: -21.9446, k: "service" },
     kef:        { n: "凯夫拉维克机场 KEF", q: "Keflavík International Airport", lat: 63.985, lon: -22.605, k: "air" },
     bluecar:    { n: "Blue Car 机场办公室", q: "Blue Car Rental, Blikavöllur 3, Keflavík Airport", lat: 63.996, lon: -22.623, k: "car" },
     selfoss:    { n: "Hotel Selfoss", q: "Hotel Selfoss, Eyravegur 2, Selfoss", lat: 63.936, lon: -20.999, k: "hotel" },
@@ -192,8 +193,9 @@ window.TRIP = {
         { t: "11:30", w: "可选：Vík 小教堂拍全景（15 分钟）", n: "停车约 500 ISK（Parka）", p: "vikchurch" },
         { t: "12:00", w: "出发去雷克雅未克方向", n: "全程约 188 公里" },
         { t: "13:30", w: "Selfoss 午餐（到 14:15）", n: "Tommi's Burger Joint 或 Kaffi Krús", p: "kaffikrus" },
-        { t: "14:15", w: "开到 Hotel Reykjavík Grand", n: "约 1 小时，翻 Hellisheiði 山口", p: "grand" },
-        { t: "15:15", w: "入住，休息", n: "车停酒店；今天不赶时间，路上慢了也没关系", p: "grand" },
+        { t: "14:15", w: "开到 Blue Car 雷克雅未克网点（Fiskislóð 22）", n: "约 1 小时，翻 Hellisheiði 山口；网点 08:00–18:00", p: "bluecarRvk" },
+        { t: "15:15", w: "修车底护板或换车", n: "换车先把行李全部搬出，拍照记录车况和油表", p: "bluecarRvk" },
+        { t: "16:15", w: "开到 Hotel Reykjavík Grand 入住，休息", n: "约 10 分钟；车停酒店", p: "grand" },
         { t: "19:15", w: "打车去餐厅", n: "约 10 分钟" },
         { t: "19:30", w: "晚餐：Sjávargrillið", n: "彩虹街上；周日约 21:30–22:00 打烊，别晚于 19:30 入座", p: "sjavar" },
         { t: "21:30", w: "饭后沿彩虹街走到大教堂前，有极光就在教堂前拍", p: "hallgrims" }
