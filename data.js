@@ -193,9 +193,7 @@ window.TRIP = {
         { t: "11:30", w: "可选：Vík 小教堂拍全景（15 分钟）", n: "停车约 500 ISK（Parka）", p: "vikchurch" },
         { t: "12:00", w: "出发去雷克雅未克方向", n: "全程约 188 公里" },
         { t: "13:30", w: "Selfoss 午餐（到 14:15）", n: "Tommi's Burger Joint 或 Kaffi Krús", p: "kaffikrus" },
-        { t: "14:15", w: "开到 Blue Car 雷克雅未克网点（Fiskislóð 22）", n: "约 1 小时，翻 Hellisheiði 山口；网点 08:00–18:00", p: "bluecarRvk" },
-        { t: "15:15", w: "修车底护板或换车", n: "换车先把行李全部搬出，拍照记录车况和油表", p: "bluecarRvk" },
-        { t: "16:15", w: "开到 Hotel Reykjavík Grand 入住，休息", n: "约 10 分钟；车停酒店", p: "grand" },
+        { t: "14:15", w: "开到 Hotel Reykjavík Grand 入住，休息", n: "约 1 小时，翻 Hellisheiði 山口", p: "grand" },
         { t: "19:15", w: "打车去餐厅", n: "约 10 分钟" },
         { t: "19:30", w: "晚餐：Sjávargrillið", n: "彩虹街上；周日约 21:30–22:00 打烊，别晚于 19:30 入座", p: "sjavar" },
         { t: "21:30", w: "饭后沿彩虹街走到大教堂前，有极光就在教堂前拍", p: "hallgrims" }
@@ -206,58 +204,59 @@ window.TRIP = {
       ]
     },
     {
-      date: "2026-12-07", wd: "周一", title: "雷克雅未克",
-      lead: "开车到市中心停好，步行从大教堂一路走到海边，日落时到太阳航海者，然后开车去 Sky Lagoon 泡温泉。",
-      meals: [{ k: "早餐", t: "09:30", w: "雷克雅未克" }, { k: "午餐", t: "12:30", w: "Icelandic Street Food", p: "isf" }, { k: "晚餐", t: "19:30", w: "Messinn（备选 Caruso）", p: "messinn" }],
-      sleep: "grand", drive: "很少", sun: "日出约 11:05 · 日落约 15:40",
+      date: "2026-12-07", wd: "周一", title: "斯奈山半岛",
+      lead: "08:00 先到 Blue Car 修车或换车，再走北岸看教会山和红顶教堂，绕西端经 Arnarstapi 和黑教堂，天黑后回雷克雅未克。",
+      meals: [
+        { k: "早餐", t: "07:15", w: "酒店", p: "grand" },
+        { k: "午餐", t: "12:55", w: "自带三明治和热饮，在红顶教堂吃", p: "ingjaldsholl" },
+        { k: "晚餐", t: "19:30", w: "Messinn（备选 Caruso）", p: "messinn" }
+      ],
+      sleep: "grand", drive: "约 6.5 小时", sun: "半岛日出约 11:15 · 日落约 15:30",
       items: [
-        { t: "09:30", w: "早餐" },
-        { t: "10:30", w: "开到大教堂附近停车", n: "市中心 P1–P4 分区收费，Parka 或路边机器付" },
-        { t: "10:45", w: "Hallgrímskirkja 大教堂，坐电梯上塔（到 11:30）", n: "冬季塔楼 10:00–16:45；成人 1,500 ISK，只能现场买", p: "hallgrims" },
-        { t: "11:30", w: "沿彩虹街下坡，转 Laugavegur 主街逛店（到 12:30）", n: "纪念品、羊毛衣" },
-        { t: "12:30", w: "午餐：Icelandic Street Food", n: "羊肉汤、面包碗汤", p: "isf" },
-        { t: "13:30", w: "Bæjarins Beztu Pylsur 热狗摊尝一个", p: "bbp" },
-        { t: "13:45", w: "Tjörnin 市中心湖、市政厅（到 14:30）", p: "tjornin" },
-        { t: "14:45", w: "Harpa 音乐厅，看玻璃幕墙（到 15:15）", n: "大厅免费", p: "harpa" },
-        { t: "15:15", w: "沿海边走到 Sólfar 太阳航海者，看日落（到 15:45）", p: "sunvoyager" },
-        { t: "15:45", w: "走回大教堂附近取车" },
-        { t: "16:05", w: "开到 Sky Lagoon（Kópavogur）", n: "约 15 分钟；停车免费", p: "skylagoon" },
-        { t: "16:30", w: "Sky Lagoon：海边无边温泉 + 7 步浴疗（到 18:30）", n: "前一晚或当天上午在官网看余位再订", p: "skylagoon" },
-        { t: "18:45", w: "回酒店放车、换衣服", n: "晚餐要喝酒就打车去", p: "grand" },
-        { t: "19:30", w: "晚餐：Messinn", n: "装在热铁锅里上桌的鱼，分量大；备选 Caruso", p: "messinn" },
+        { t: "07:15", w: "早餐，查天气预警和路况", n: "en.vedur.is、umferdin.is" },
+        { t: "07:45", w: "开到 Blue Car 雷克雅未克网点", n: "约 10 分钟；08:00 开门", p: "bluecarRvk" },
+        { t: "08:00", w: "修车底护板或换车", n: "换车先清空车内物品，拍照记录车况和油表；新车牌加到 Parka", p: "bluecarRvk" },
+        { t: "09:00", w: "出发去 Borgarnes", n: "1 号公路，经 Hvalfjörður 海底隧道" },
+        { t: "10:15", w: "Borgarnes：加油、洗手间、补给（到 10:30）", n: "之后走 54 号路，经 56 号 Vatnaleið 山口到北岸", p: "borgarnes" },
+        { t: "11:50", w: "Kirkjufell 教会山与瀑布（到 12:20）", n: "按现场指示缴费", p: "kirkjufell" },
+        { t: "12:55", w: "Ingjaldshólskirkja 红顶教堂，午餐（到 13:20）", n: "经 Ólafsvík 和 Rif", p: "ingjaldsholl" },
+        { t: "14:15", w: "Arnarstapi 海崖与石拱（到 14:35）", n: "574 号路绕西端到南岸；耽搁了就跳过这站", p: "arnarstapi" },
+        { t: "14:50", w: "Búðakirkja 黑教堂（到 15:05）", p: "budir" },
+        { t: "15:05", w: "沿南岸 54 号路回雷克雅未克", n: "约 2 小时 15 分，经 Borgarnes；天黑行车" },
+        { t: "17:20", w: "回到酒店休息", p: "grand" },
+        { t: "19:30", w: "晚餐：Messinn", n: "要喝酒就打车去", p: "messinn" },
         { t: "21:00", w: "可选：开到 Grótta 灯塔看极光", n: "不喝酒才去", p: "grotta" }
       ],
-      tips: []
+      tips: [
+        "574 号西端不适合走时，看完教会山和红顶教堂沿北岸原路返回。有风雪预警或封路就缩短行程。",
+        "前一晚把 Borgarnes 和斯奈山半岛下载到离线地图。"
+      ]
     },
     {
-      date: "2026-12-08", wd: "周二", title: "斯奈山半岛",
-      lead: "从雷克雅未克退房后走北岸，先看教会山，再去红房子。绕过半岛西端，沿南岸经过 Arnarstapi，最后看黑教堂并直奔机场。",
-      meals: [
-        { k: "早餐", t: "06:45", w: "酒店早餐或前一晚备好的简餐", p: "grand" },
-        { k: "午餐", t: "12:05", w: "自带三明治和热饮，在红顶教堂停车时吃", p: "ingjaldsholl" },
-        { k: "晚餐", t: "18:30", w: "Aurora Hotel 的 Aura Restaurant", p: "aurora" }
-      ],
-      sleep: "aurora", drive: "约 7–8 小时", sun: "半岛日出约 11:15 · 日落约 15:30",
+      date: "2026-12-08", wd: "周二", title: "雷克雅未克",
+      lead: "退房后车停市中心，步行从大教堂走到海边，日落后去 Sky Lagoon，再开去机场还车。",
+      meals: [{ k: "早餐", t: "09:30", w: "酒店", p: "grand" }, { k: "午餐", t: "12:30", w: "Icelandic Street Food", p: "isf" }, { k: "晚餐", t: "20:00", w: "Aurora Hotel 或机场附近", p: "aurora" }],
+      sleep: "aurora", drive: "约 1.5 小时", sun: "日出约 11:10 · 日落约 15:35",
       items: [
-        { t: "06:45", w: "早餐，查天气预警", n: "查 en.vedur.is。" },
-        { t: "07:10", w: "Hotel Reykjavík Grand 退房出发", n: "走 1 号公路，经 Hvalfjörður 海底隧道去 Borgarnes。" },
-        { t: "08:30", w: "Borgarnes 短停：洗手间、加油、补给", n: "再走 54 号路，经 56 号 Vatnaleið 山口转北岸 54 号路。出发前复查山口和 574 号西端路段。", p: "borgarnes" },
-        { t: "11:00", w: "Kirkjufell 教会山与 Kirkjufellsfoss 瀑布", n: "天亮前后在正式停车场下车，按现场指示缴费。步道可走时拍瀑布和教会山，11:20 左右出发。", p: "kirkjufell" },
-        { t: "11:55", w: "Ingjaldshólskirkja 红顶教堂（红房子）", n: "沿北岸经 Ólafsvík 和 Rif。从停车区步行拍教堂和长直路，随后吃自带午餐，约 12:15 出发。", p: "ingjaldsholl" },
-        { t: "12:55", w: "Arnarstapi 海崖与 Gatklettur 海蚀拱门", n: "沿 574 号路绕西端到南岸。这站留约 20 分钟。若路上耽搁，缩短或跳过海崖步道，先保留最后的黑教堂。", p: "arnarstapi" },
-        { t: "13:35", w: "Búðakirkja 黑教堂", n: "在教堂外拍照约 10 分钟。13:45 前出发回机场。", p: "budir" },
-        { t: "13:45", w: "最晚此时离开黑教堂，直奔机场", n: "沿南岸 54 号路向东，经 Borgarnes，再走 1 号和 41 号路去 KEF。" },
-        { t: "17:00", w: "预计到 KEF 机场附近，加油", n: "到 Orkan 加到租约要求的油量，留好小票。", p: "orkanKef" },
-        { t: "17:20", w: "目标抵达 Blue Car 机场办公室", n: "地址 Blikavöllur 3。拿齐随身物品，拍照记录车况和油表。", p: "bluecar" },
-        { t: "17:30", w: "按原计划还车", p: "bluecar" },
-        { t: "17:50", w: "步行去 Aurora Hotel 办入住", p: "aurora" },
-        { t: "18:30", w: "酒店晚餐，整理行李，早点休息", n: "次日 FI532 07:20 起飞。", p: "aurora" },
+        { t: "09:30", w: "早餐" },
+        { t: "10:15", w: "退房，行李放后备箱", n: "车里别留显眼物品", p: "grand" },
+        { t: "10:30", w: "开到大教堂附近停车", n: "市中心 P1–P4 分区收费，Parka 或路边机器付" },
+        { t: "10:45", w: "Hallgrímskirkja 大教堂，坐电梯上塔（到 11:30）", n: "冬季塔楼 10:00–16:45；成人 1,500 ISK，只能现场买", p: "hallgrims" },
+        { t: "11:30", w: "沿彩虹街下坡，转 Laugavegur 主街逛店（到 12:30）", p: "hallgrims" },
+        { t: "12:30", w: "午餐：Icelandic Street Food", p: "isf" },
+        { t: "13:30", w: "Bæjarins Beztu Pylsur 热狗摊", p: "bbp" },
+        { t: "13:45", w: "Tjörnin 市中心湖、市政厅（到 14:30）", p: "tjornin" },
+        { t: "14:45", w: "Harpa 音乐厅（到 15:15）", n: "大厅免费", p: "harpa" },
+        { t: "15:15", w: "沿海边走到 Sólfar 太阳航海者，看日落（到 15:45）", p: "sunvoyager" },
+        { t: "15:45", w: "走回取车" },
+        { t: "16:05", w: "开到 Sky Lagoon（Kópavogur）", n: "约 15 分钟；停车免费", p: "skylagoon" },
+        { t: "16:30", w: "Sky Lagoon（到 18:30）", n: "前一晚在官网看余位再订", p: "skylagoon" },
+        { t: "18:30", w: "开往机场", n: "约 45 分钟，走 41 号路" },
+        { t: "19:15", w: "Orkan 加油到租约要求的油量", n: "留好小票", p: "orkanKef" },
+        { t: "19:30", w: "Blue Car 机场办公室还车", n: "拍照记录车况和油表；冬季 05:00–02:00", p: "bluecar" },
+        { t: "19:50", w: "步行去 Aurora Hotel 入住，晚餐，整理行李", n: "次日 FI532 07:20 起飞", p: "aurora" }
       ],
-      tips: [
-        "若 574 号西端路段不适合绕行，但北岸路线和教堂支路适合安全往返，就按顺序看教会山和红房子，最晚 12:45 从红房子沿北岸原路返程。若北岸也不适合走，只在南岸路况允许时游览黑教堂和 Arnarstapi。",
-        "若有风雪预警、封路或预计耽误 17:30 还车，缩短或取消行程。机场方向道路开放且适合行驶时提前出发；还车预计会延误就尽早联系 Blue Car。",
-        "前一晚把 Borgarnes 和斯奈山半岛也下载到离线地图。示意路线仅供参考，以现场路况和正式导航为准。"
-      ]
+      tips: []
     },
     {
       date: "2026-12-09", wd: "周三", title: "回慕尼黑",
