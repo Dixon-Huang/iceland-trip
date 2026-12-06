@@ -7,7 +7,7 @@ window.TRIP = {
   end: "2026-12-09",
 
   places: {
-    bluecarRvk: { n: "Blue Car 雷克雅未克网点", q: "Blue Car Rental Fiskislóð 22 Reykjavík", lat: 64.1569, lon: -21.9446, k: "service" },
+    bluecarRvk: { n: "Blue Car 雷克雅未克网点", q: "Blue Car Rental Fiskislóð 22 Reykjavík", lat: 64.1569, lon: -21.9446, k: "car" },
     kef:        { n: "凯夫拉维克机场 KEF", q: "Keflavík International Airport", lat: 63.985, lon: -22.605, k: "air" },
     bluecar:    { n: "Blue Car 机场办公室", q: "Blue Car Rental, Blikavöllur 3, Keflavík Airport", lat: 63.996, lon: -22.623, k: "car" },
     selfoss:    { n: "Hotel Selfoss", q: "Hotel Selfoss, Eyravegur 2, Selfoss", lat: 63.936, lon: -20.999, k: "hotel" },
