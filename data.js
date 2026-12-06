@@ -205,17 +205,15 @@ window.TRIP = {
     },
     {
       date: "2026-12-07", wd: "周一", title: "斯奈山半岛",
-      lead: "08:00 先到 Blue Car 修车或换车，再走北岸看教会山和红顶教堂，绕西端经 Arnarstapi 和黑教堂，天黑后回雷克雅未克。",
+      lead: "走北岸看教会山和红顶教堂，绕西端经 Arnarstapi 和黑教堂，天黑后回雷克雅未克。",
       meals: [
-        { k: "早餐", t: "07:15", w: "酒店", p: "grand" },
+        { k: "早餐", t: "08:15", w: "酒店", p: "grand" },
         { k: "午餐", t: "12:55", w: "自带三明治和热饮，在红顶教堂吃", p: "ingjaldsholl" },
         { k: "晚餐", t: "19:30", w: "Messinn（备选 Caruso）", p: "messinn" }
       ],
       sleep: "grand", drive: "约 6.5 小时", sun: "半岛日出约 11:15 · 日落约 15:30",
       items: [
-        { t: "07:15", w: "早餐，查天气预警和路况", n: "en.vedur.is、umferdin.is" },
-        { t: "07:45", w: "开到 Blue Car 雷克雅未克网点", n: "约 10 分钟；08:00 开门", p: "bluecarRvk" },
-        { t: "08:00", w: "修车底护板或换车", n: "换车先清空车内物品，拍照记录车况和油表；新车牌加到 Parka", p: "bluecarRvk" },
+        { t: "08:15", w: "早餐，查天气预警和路况", n: "en.vedur.is、umferdin.is" },
         { t: "09:00", w: "出发去 Borgarnes", n: "1 号公路，经 Hvalfjörður 海底隧道" },
         { t: "10:15", w: "Borgarnes：加油、洗手间、补给（到 10:30）", n: "之后走 54 号路，经 56 号 Vatnaleið 山口到北岸", p: "borgarnes" },
         { t: "11:50", w: "Kirkjufell 教会山与瀑布（到 12:20）", n: "按现场指示缴费", p: "kirkjufell" },
