@@ -1,5 +1,5 @@
 // 离线缓存：全部文件预先缓存，之后优先读缓存；有网时后台更新。
-const VERSION = "v34-2026-12-06";
+const VERSION = "v35-2026-12-07";
 const CACHE = "iceland-" + VERSION;
 const FILES = [
   "./", "index.html", "style.css", "app.js", "data.js", "map-shape.js", "manifest.webmanifest",
