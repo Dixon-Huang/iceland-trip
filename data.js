@@ -59,7 +59,7 @@ window.TRIP = {
     ingjaldsholl: { n: "Ingjaldshólskirkja 红顶教堂（红房子）", q: "Ingjaldshólskirkja, Hellissandur", lat: 64.908, lon: -23.852, k: "sight" },
     kirkjufell: { n: "教会山瀑布停车场", q: "Kirkjufellsfoss Parking Lot, Grundarfjörður", lat: 64.926, lon: -23.311, k: "sight" },
     orkanKef:   { n: "Orkan 加油站（KEF 机场）", q: "Orkan, Arnarvöllur 6, Keflavíkurflugvöllur", lat: 63.999, lon: -22.633, k: "fuel" },
-    stampar:    { n: "Stampar 火山口列", q: "63.845067,-22.682639", lat: 63.845067, lon: -22.682639, k: "sight" },
+    stampar:    { n: "Stampar 火山口列（路边停车点）", q: "63.845653,-22.678125", lat: 63.845653, lon: -22.678125, k: "sight" },
     aurora:     { n: "Aurora Hotel（机场）", q: "Aurora Hotel Keflavík Airport", lat: 63.991, lon: -22.617, k: "hotel" }
   },
 
