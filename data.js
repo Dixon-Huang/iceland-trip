@@ -233,8 +233,8 @@ window.TRIP = {
     },
     {
       date: "2026-12-08", wd: "周二", title: "雷克雅未克",
-      lead: "退房后车停大教堂附近，上午逛市中心，下午到 Perlan 看日落，再泡 Sky Lagoon，晚上开去机场还车。",
-      meals: [{ k: "早餐", t: "09:30", w: "酒店", p: "grand" }, { k: "午餐", t: "12:30", w: "Icelandic Street Food", p: "isf" }, { k: "晚餐", t: "20:15", w: "Aurora Hotel 或机场附近", p: "aurora" }],
+      lead: "退房后车停大教堂附近，逛市中心，16:10 开去机场，17:30 前还车。",
+      meals: [{ k: "早餐", t: "09:30", w: "酒店", p: "grand" }, { k: "午餐", t: "12:30", w: "Icelandic Street Food", p: "isf" }, { k: "晚餐", t: "18:30", w: "Aurora Hotel 或机场附近", p: "aurora" }],
       sleep: "aurora", drive: "约 1.5 小时", sun: "日出约 11:10 · 日落约 15:35",
       items: [
         { t: "09:30", w: "早餐" },
@@ -244,16 +244,12 @@ window.TRIP = {
         { t: "11:30", w: "彩虹街下坡，Laugavegur 主街逛店（到 12:30）", p: "hallgrims" },
         { t: "12:30", w: "午餐：Icelandic Street Food", p: "isf" },
         { t: "13:15", w: "Bæjarins Beztu Pylsur 热狗摊", p: "bbp" },
-        { t: "13:30", w: "Harpa 音乐厅、沿海边到 Sólfar 太阳航海者（到 14:15）", n: "Harpa 大厅免费", p: "sunvoyager" },
-        { t: "14:15", w: "走回取车" },
-        { t: "14:35", w: "开到 Perlan", n: "约 10 分钟；停车免费", p: "perlan" },
-        { t: "14:45", w: "Perlan：冰洞、火山展、极光天象厅，日落时上观景台（到 16:30）", n: "09:00–21:00；只有一种票，含观景台，网上买便宜", p: "perlan" },
-        { t: "16:40", w: "开到 Sky Lagoon（Kópavogur）", n: "停车免费", p: "skylagoon" },
-        { t: "17:00", w: "Sky Lagoon（到 19:00）", n: "前一晚在官网订 17:00 场", p: "skylagoon" },
-        { t: "19:00", w: "开往机场", n: "约 45 分钟，走 41 号路" },
-        { t: "19:45", w: "Orkan 加油到租约要求的油量", n: "留好小票", p: "orkanKef" },
-        { t: "20:00", w: "Blue Car 机场办公室还车", n: "交回掉下的护板；拍照记录车况和油表", p: "bluecar" },
-        { t: "20:15", w: "步行去 Aurora Hotel 入住，晚餐，整理行李", n: "次日 FI532 07:20 起飞", p: "aurora" }
+        { t: "13:30", w: "Harpa 音乐厅、沿海边到 Sólfar 太阳航海者，市中心自由逛（到 15:45）", n: "Harpa 大厅免费", p: "sunvoyager" },
+        { t: "16:00", w: "回到车上，Parka 点 CHECK OUT 结束停车" },
+        { t: "16:10", w: "开往机场", n: "约 45 分钟，走 41 号路；最晚 16:30 出发" },
+        { t: "16:55", w: "Orkan 加满油", n: "留好小票", p: "orkanKef" },
+        { t: "17:15", w: "Blue Car 机场办公室还车（订单还车时间 17:30）", n: "超 1 小时以上可能加收一天租金 + 10,000 ISK；交回掉下的护板；拍照记录车况和油表", p: "bluecar" },
+        { t: "17:30", w: "步行去 Aurora Hotel 入住，晚餐，整理行李", n: "次日 FI532 07:20 起飞", p: "aurora" }
       ],
       tips: []
     },
