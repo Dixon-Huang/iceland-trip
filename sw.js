@@ -1,27 +1,38 @@
-// 离线缓存：全部文件预先缓存，之后优先读缓存；有网时后台更新。
-const VERSION = "v38-2026-12-08";
+// 离线缓存：程序文件和所有缩略图预先缓存；大图第一次打开时缓存，之后离线也能看。
+const VERSION = "v39-2026-12-10";
 const CACHE = "iceland-" + VERSION;
+const PHOTO_CACHE = "iceland-photos"; // 大图单独存，换版本时不删
+self.window = self;
+try { importScripts("data.js"); } catch (e) {}
+const THUMBS = ((self.TRIP && self.TRIP.photos) || []).map(p => "p/t/" + p[0] + ".jpg");
 const FILES = [
   "./", "index.html", "style.css", "app.js", "data.js", "map-shape.js", "manifest.webmanifest",
   "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"
-];
+].concat(THUMBS);
 
 self.addEventListener("install", e => {
-  // cache: "reload" 绕过浏览器缓存，确保拿到服务器上的最新文件
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: "reload" })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== PHOTO_CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
-
-self.addEventListener("message", e => { if (e.data === "v" && e.source) e.source.postMessage({ v: VERSION }); });
 
 self.addEventListener("fetch", e => {
   const url = new URL(e.request.url);
-  if (e.request.method !== "GET" || url.origin !== location.origin) return; // 外部链接不拦截
-  if (url.pathname.endsWith("data/live.json")) return; // 实时数据直接走网络，离线时由页面读取本地保存的上一份
-  if (url.pathname.endsWith("/data.js")) { // 行程：网络优先，3 秒拿不到就用缓存
+  if (e.request.method !== "GET" || url.origin !== location.origin) return;
+  // 大图：有缓存就用缓存，没有就下载并存起来
+  if (/\/p\/[^/]+\.jpg$/.test(url.pathname)) {
+    e.respondWith(caches.open(PHOTO_CACHE).then(async c => {
+      const hit = await c.match(e.request, { ignoreSearch: true });
+      if (hit) return hit;
+      const res = await fetch(e.request);
+      if (res && res.ok) c.put(e.request, res.clone());
+      return res;
+    }));
+    return;
+  }
+  if (url.pathname.endsWith("/data.js")) { // 网络优先，3 秒拿不到就用缓存
     e.respondWith((async () => {
       const cache = await caches.open(CACHE);
       try {

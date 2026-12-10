@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>冰岛行程</title>
+<title>冰岛 2026</title>
 <meta name="theme-color" content="#070e1a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="冰岛行程">
+<meta name="apple-mobile-web-app-title" content="冰岛">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=2">
 <link rel="icon" href="icons/icon-192.png">
@@ -26,7 +26,6 @@
         <button id="zIn" aria-label="放大">＋</button>
         <button id="zOut" aria-label="缩小">－</button>
         <button id="zFit" aria-label="适配">⤢</button>
-        <button id="gps" aria-label="定位">◎</button>
       </div>
     </div>
     <div id="mapList"></div>
@@ -34,15 +33,21 @@
   <section id="v-info" class="view"></section>
 </main>
 
+<div id="lb" class="lb" aria-hidden="true">
+  <div id="lbs" class="lbs"></div>
+  <div id="lbc" class="lbc"></div>
+  <button id="lbx" class="lbx" aria-label="关闭">×</button>
+</div>
+
 <div id="sheet" class="sheet" aria-hidden="true">
   <div class="sheet-card" id="sheetCard"></div>
 </div>
 
 <nav id="tabs" aria-label="页面">
-  <button data-v="today" class="on" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>今天</button>
-  <button data-v="plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6.5h12M8 12h12M8 17.5h12"/><circle cx="4" cy="6.5" r=".6"/><circle cx="4" cy="12" r=".6"/><circle cx="4" cy="17.5" r=".6"/></svg>行程</button>
+  <button data-v="today" class="on" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17c3-6 6-9 9-9s5 3 9 1M3 20.5c4-4 7-6 10-6s5 1 8 0"/><circle cx="18" cy="4.5" r=".7"/><circle cx="7" cy="5.5" r=".7"/></svg>回忆</button>
+  <button data-v="plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6.5h12M8 12h12M8 17.5h12"/><circle cx="4" cy="6.5" r=".6"/><circle cx="4" cy="12" r=".6"/><circle cx="4" cy="17.5" r=".6"/></svg>路线</button>
   <button data-v="map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>地图</button>
-  <button data-v="info"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r=".6"/></svg>须知</button>
+  <button data-v="info"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4.5 3.5 3 3-2.5L20 17"/></svg>相册</button>
 </nav>
 
 <script src="data.js"></script>

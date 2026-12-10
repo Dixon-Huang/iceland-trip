@@ -2,9 +2,9 @@ name: 检查行程格式
 
 on:
   push:
-    paths: ["data.js"]
+    paths: ["data.js", "p/**"]
   pull_request:
-    paths: ["data.js"]
+    paths: ["data.js", "p/**"]
 
 jobs:
   check:
