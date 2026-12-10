@@ -1,5 +1,5 @@
 // 离线缓存：程序文件和所有缩略图预先缓存；大图第一次打开时缓存，之后离线也能看。
-const VERSION = "v39-2026-12-10";
+const VERSION = "v40-2026-12-10";
 const CACHE = "iceland-" + VERSION;
 const PHOTO_CACHE = "iceland-photos"; // 大图单独存，换版本时不删
 self.window = self;
